@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La famille Mangold au Mexique - Monse & Mikel</title>
+  <meta name="description" content="Itinéraire de voyage de la famille Mangold - du 5 au 21 avril 2027" />
+  <!-- Private family page: not linked in the nav, keep it out of search engines -->
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="voyage.css" />
+</head>
+<body class="fam-body">
+
+  <nav class="topnav">
+    <div class="topnav__inner">
+      <a class='topnav__brand' href='/'>Monse <em>&</em> Mikel</a>
+      <button class="topnav__toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      <div class="topnav__links">
+        <a data-i18n='nav_home' data-page='index.html' href='/'>Home</a>
+        <a data-i18n='nav_flights' data-page='vuelos.html' href='/vuelos'>Flights</a>
+        <a data-i18n='nav_info' data-page='informacion.html' href='/informacion'>Information</a>
+        <a data-i18n='nav_rsvp' data-page='rsvp.html' href='/rsvp'>RSVP</a>
+        <a data-i18n='nav_recos' data-page='recomendaciones.html' href='/recomendaciones'>Recommendations</a>
+        <a data-i18n='nav_gifts' data-page='lista-de-regalos.html' href='/lista-de-regalos'>Gifts</a>
+      </div>
+      <div class="topnav__lang"></div>
+    </div>
+  </nav>
+
+  <main class="page fam">
+    <div class="fam-papel" aria-hidden="true"></div>
+
+    <header class="page__header">
+      <p class="page__label">Famille Mangold · Avril 2027</p>
+      <h1 class="page__title">Notre voyage au Mexique</h1>
+      <p class="page__lead">Dix-sept jours, quatre étapes, un mariage. Une première proposition : regardez et votez.</p>
+    </header>
+
+    <!-- Day-by-day ribbon, April 5 to April 21 (built by voyage.js) -->
+    <section class="fam-ribbon" aria-label="Jour par jour">
+      <div class="fam-ribbon__days" id="famRibbon"></div>
+      <div class="fam-ribbon__legend" id="famLegend"></div>
+    </section>
+
+    <div class="divider divider--lg">
+      <svg viewBox="0 0 260 32" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="0.7" stroke-linecap="round">
+        <line x1="0" y1="16" x2="100" y2="16"/>
+        <line x1="160" y1="16" x2="260" y2="16"/>
+        <path d="M130 6 L130 26"/>
+        <path d="M130 11 C 125 10 120 12 118 16"/>
+        <path d="M130 11 C 135 10 140 12 142 16"/>
+        <path d="M130 18 C 125 17 120 19 118 23" opacity="0.6"/>
+        <path d="M130 18 C 135 17 140 19 142 23" opacity="0.6"/>
+      </svg>
+    </div>
+
+    <!-- The timeline (built by voyage.js from the STOPS list) -->
+    <div class="fam-timeline" id="famTimeline"></div>
+  </main>
+
+  <!-- Who is voting: stays at the bottom of the screen -->
+  <div class="fam-voter" id="famVoter" role="group" aria-label="Qui vote">
+    <span class="fam-voter__label">Je suis</span>
+    <div class="fam-voter__chips" id="famVoterChips"></div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <p class="footer__names">Monse <em>&</em> Mikel</p>
+        <p class="footer__tag" data-i18n="footer_tag">Saturday, April 10, 2027 - Quinta San Carlos, Mexico.</p>
+      </div>
+      <div class="footer__col">
+        <h4 data-i18n="footer_links">Explore</h4>
+        <ul class="footer__links">
+          <li><a data-i18n='nav_home' href='/'>Home</a></li>
+          <li><a data-i18n='nav_flights' href='/vuelos'>Flights</a></li>
+          <li><a data-i18n='nav_info' href='/informacion'>Information</a></li>
+          <li><a data-i18n='nav_recos' href='/recomendaciones'>Recommendations</a></li>
+        </ul>
+      </div>
+      <div class="footer__col footer__contact">
+        <h4 data-i18n="footer_contact">Contact</h4>
+        <p class="footer__person">Mikel</p>
+        <p><a href="https://wa.me/4915780586586">+49 157 80586586</a> <span class="footer__hint" data-i18n="footer_whatsapp">(WhatsApp preferred)</span></p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span data-i18n="footer_copy">© 2027 Monse & Mikel</span>
+      <span>10 · 04 · 2027</span>
+    </div>
+  </footer>
+
+  <script src="translations.js"></script>
+  <script src="script.js"></script>
+  <!-- This page is French only: switch the shared nav and footer to French too -->
+  <script>document.documentElement.lang = 'fr'; setLanguage('fr');</script>
+  <script src="voyage.js"></script>
+</body>
+</html>
