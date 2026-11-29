@@ -15,13 +15,13 @@
 //               shows the pluses, the minuses and the total score.
 //    polls    - type 'one' (pick one) or 'many' (pick all you like)
 //
-//  Votes are saved in this browser only (localStorage) for now.
-//  When the page goes live they move to a small Netlify function
-//  so everybody sees the same result - see VOTE_API below.
+//  Votes are shared: they are stored by the Netlify function
+//  netlify/functions/family-votes.mjs, so everybody sees the same result.
+//  If that is unreachable (local preview), votes stay in this browser.
 // ============================================================
 
 const VOTERS = ['Yannick', 'Sarah', 'Lea Marie', 'Mikel', 'Papa', 'Mamo', 'Simon', 'Catherine', 'Emmanuel'];
-const VOTE_API = null; // later: '/api/family-votes'
+const VOTE_API = '/api/family-votes'; // shared votes (Netlify function); falls back to this browser only
 
 const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 const insta = tag => 'https://www.instagram.com/explore/tags/' + tag + '/';
@@ -318,11 +318,32 @@ try { votes = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { v
 let voter = localStorage.getItem(VOTER_KEY);
 if (!VOTERS.includes(voter)) voter = null;
 
-function saveVotes() {
+// Shared votes: load everybody's votes, refresh regularly, send each vote as it is cast
+let shared = false;
+function applyServerVotes(data) {
+  if (!data || typeof data !== 'object') return;
+  shared = true;
+  votes = data;
   localStorage.setItem(STORE_KEY, JSON.stringify(votes));
-  if (VOTE_API) {
-    fetch(VOTE_API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(votes) }).catch(() => {});
-  }
+  allPolls().forEach(p => renderPoll(p.id));
+}
+let sending = 0;
+function loadVotes() {
+  if (!VOTE_API || sending) return;
+  fetch(VOTE_API, { cache: 'no-store' })
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => { if (!sending) applyServerVotes(d); })
+    .catch(() => {});
+}
+function saveVotes(pollId) {
+  localStorage.setItem(STORE_KEY, JSON.stringify(votes));
+  if (!VOTE_API || !voter) return;
+  const value = (votes[pollId] || {})[voter] || [];
+  sending++;
+  fetch(VOTE_API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ voter, poll: pollId, value }) })
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => { sending--; if (!sending) applyServerVotes(d); })
+    .catch(() => { sending--; });
 }
 const findPoll = id => allPolls().find(p => p.id === id);
 const votersFor = (pollId, optId) => VOTERS.filter(v => { const x = (votes[pollId] || {})[v]; return Array.isArray(x) && x.includes(optId); });
@@ -336,7 +357,7 @@ function castVote(pollId, optId) {
   if (poll.type === 'one') next = had ? [] : [optId];
   else next = had ? mine.filter(o => o !== optId) : mine.concat(optId);
   votes[pollId][voter] = next;
-  saveVotes();
+  saveVotes(pollId);
   renderPoll(pollId);
 }
 
@@ -378,7 +399,7 @@ function castPM(pollId, optId, val) {
   const mine = Object.assign({}, pmOf(pollId, voter));
   if (mine[optId] === val) delete mine[optId]; else mine[optId] = val;
   votes[pollId][voter] = mine;
-  saveVotes();
+  saveVotes(pollId);
   renderPoll(pollId);
 }
 const dots = (names, cls) => names.map(v => '<span class="fam-dot ' + cls + '">' + esc(v) + '</span>').join('');
@@ -455,7 +476,7 @@ function hotelSection(s) {
   const slots = slot.repeat(s.hotelSlots || (s.hotelPoll ? 0 : 3));
   if (!s.hotelPoll) return '<section class="fam-hotels">' + head + '<div class="fam-hotels__grid">' + slots + '</div></section>';
   return '<section class="fam-hotels">' + head +
-    '<p class="fam-where__note">' + esc(s.hotelIntro || 'Donnez un plus ou un moins à chaque logement. Le graphique se met à jour à chaque clic.') + '</p>' +
+    '<p class="fam-where__note">' + esc(s.hotelIntro || 'Donnez un plus ou un moins à chaque logement. Le graphique additionne les votes de toute la famille et se met à jour en direct.') + '</p>' +
     '<div class="fam-hotels__grid">' + hotelCards(s.hotelPoll) + slots + '</div>' +
     (s.hotelNote ? '<p class="fam-book__note">' + esc(s.hotelNote) + '</p>' : '') +
     '<div class="fam-graph" data-graph="' + s.hotelPoll.id + '" aria-live="polite">' + pmGraph(s.hotelPoll) + '</div></section>';
@@ -660,3 +681,8 @@ document.addEventListener('touchend', e => {
 
 // On arrival: ask who is visiting (only when no name is remembered on this device)
 if (!voter) askVoter(null, true);
+
+// Everybody's votes: load now, then refresh every 8 seconds and when the tab comes back
+loadVotes();
+setInterval(loadVotes, 8000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) loadVotes(); });
