@@ -11,6 +11,8 @@
 //               (once filled, the hotel vote replaces any poll marked untilHotels)
 //    booking  - { label, url, note }
 //    instagram / links - the "pour se faire une idée" bullet points
+//               Each person gives a plus or a minus per place; a live graph
+//               shows the pluses, the minuses and the total score.
 //    polls    - type 'one' (pick one) or 'many' (pick all you like)
 //
 //  Votes are saved in this browser only (localStorage) for now.
@@ -18,14 +20,17 @@
 //  so everybody sees the same result - see VOTE_API below.
 // ============================================================
 
-const VOTERS = ['Yannick', 'Sarah', 'Lea Marie', 'Mikel', 'Papa', 'Mamo'];
+const VOTERS = ['Yannick', 'Sarah', 'Lea Marie', 'Mikel', 'Papa', 'Mamo', 'Simon', 'Catherine', 'Emmanuel'];
 const VOTE_API = null; // later: '/api/family-votes'
 
 const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 const insta = tag => 'https://www.instagram.com/explore/tags/' + tag + '/';
 const hotels = (place, from, to) =>
   'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(place) + '&checkin=' + from + '&checkout=' + to;
-const bk = slug => 'https://www.booking.com/hotel/mx/' + slug + '.html?checkin=2027-04-05&checkout=2027-04-08&group_adults=6&group_children=2';
+
+const bk = slug => 'https://www.booking.com/hotel/mx/' + slug + '.fr.html?checkin=2027-04-05&checkout=2027-04-08&group_adults=10&no_rooms=6&group_children=2&age=1&age=4';
+const pics2 = (id, n) => Array.from({ length: n }, (_, i) => 'images/rooms/' + id + '-' + (i + 1) + '.jpg');
+const pics = (id, n = 6) => Array.from({ length: n }, (_, i) => 'images/hotels/' + id + '-' + (i + 1) + '.jpg');
 
 const STOPS = [
   {
@@ -49,27 +54,41 @@ const STOPS = [
       aerial: { src: 'images/playa-aerial-1.jpg', caption: 'Playa del Carmen vue du ciel', credit: 'Photo : dronepicr, CC BY 2.0' },
       note: "Playa del Carmen est à environ 50 min au sud de l'aéroport de Cancún, Puerto Morelos à mi-chemin, à environ 20 min.",
     },
-    video: '',
+    video: 'https://www.youtube.com/watch?v=xTj1kJgYuHU', // official Xcaret channel
+    videoLabel: 'Xcaret, le parc en vidéo',
     hotelDates: 'Lundi 5 avril - jeudi 8 avril · 3 nuits',
-    hotelNote: 'Prix relevés sur Booking.com le 29 novembre pour 6 adultes et 2 enfants, taxes comprises. Ils peuvent changer.',
-    // From the Booking.com wishlist. Photos: save one per hotel as images/hotels/<id>.jpg
-    // (Booking.com does not allow linking its photos directly).
+    hotelNote: 'Prix pour deux = une chambre pour 2 personnes, les 3 nuits, taxes comprises, relevé sur Booking.com le 29 novembre. Prix du groupe = proposition de Booking pour 10 adultes et 2 enfants. Pour Corasol, le prix pour deux est le total divisé par 5 couples. Les prix peuvent changer.',
+    hotelSlots: 1, // empty "to add" cards shown after the list
+    // Residences (apartments) from Booking.com. Photos: save one per place as
+    // images/hotels/<id>.jpg (Booking.com does not allow linking its photos directly).
+    // Sorted by price for two people (one room, 3 nights), read on Booking.com on Nov 29, 2026.
+    // The group price is Booking's proposal for 10 adults + 2 children.
+    // Six photos per place: images/hotels/<id>-1.jpg ... <id>-6.jpg
     hotels: [
-      { id: 'acanto', name: 'Acanto Hotel Playa del Carmen', area: 'Centro, Playa del Carmen', rating: '8,4', price: '1 360 € pour nous tous, 3 nuits', note: 'À 0,5 km du centre · annulation gratuite',
-        img: 'images/hotels/acanto.jpg', url: bk('acanto-boutique') },
-      { id: 'caribe-maya', name: 'Hotel Riviera Caribe Maya', area: 'Centro, Playa del Carmen', rating: '8,5', price: '659 € pour nous tous, 3 nuits', note: 'À 0,9 km du centre',
-        img: 'images/hotels/caribe-maya.jpg', url: bk('riviera-caribe-maya') },
-      { id: 'lafitte', name: 'Petit Lafitte Beach Front Hotel & Bungalows', area: 'Playa del Carmen', rating: '8,6', price: '1 871 € pour nous tous, 3 nuits', note: 'Sur la plage · à 6,1 km du centre',
-        img: 'images/hotels/lafitte.jpg', url: bk('petit-lafitte') },
-      { id: 'amar', name: 'Hotel Amar Inn', area: 'Puerto Morelos', rating: '8,8', price: '1 726 € pour nous tous, 3 nuits', note: 'À 0,8 km du centre · annulation gratuite',
-        img: 'images/hotels/amar.jpg', url: bk('amar-inn') },
-      { id: 'del-sol', name: 'Hotel Riviera Del Sol', area: 'Centro, Playa del Carmen', rating: '8,4', price: '1 092 € pour nous tous, 3 nuits', note: '',
-        img: 'images/hotels/del-sol.jpg', url: bk('riviera-del-sol') },
-      { id: 'eurostars', name: 'Eurostars Hacienda Vista Real', area: 'Playacar, Playa del Carmen', rating: '8,7', price: '1 425 € pour nous tous, 3 nuits', note: '',
-        img: 'images/hotels/eurostars.jpg', url: bk('eurostarshaciendavistareal') },
+      { id: 'corasol', name: 'Corasol - Relaxed Stay with Terrace', area: 'Résidence · Playa del Carmen', rating: '9,2', price: '≈ 114 € pour deux · 3 nuits',
+        note: '569 € pour le groupe : 2 appartements de 94 m² (2 chambres, 2 salles de bain, cuisine, balcon), partagés à 10 adultes. Piscine sur le toit. Annulation gratuite avant le 31 mars 2027. Un appartement pour deux seulement : 221 €.',
+        imgs: pics('corasol'), url: bk('relaxed-stay-with-terrace-amp-full-amenities') },
+      { id: 'caribe-maya', name: 'Hotel Riviera Caribe Maya', area: 'Hôtel · Centro, Playa del Carmen', rating: '8,5', price: '157 € pour deux · 3 nuits',
+        note: 'Chambre double avec balcon. Groupe : 1 114 € pour 6 chambres. À 0,9 km du centre.',
+        imgs: pics('caribe-maya'), url: bk('riviera-caribe-maya') },
+      { id: 'eurostars', name: 'Eurostars Hacienda Vista Real', area: 'Hôtel · Playacar, Playa del Carmen', rating: '8,7', price: '227 € pour deux · 3 nuits',
+        note: 'Chambre double Deluxe, petit-déjeuner compris. Groupe : 2 686 € pour 4 chambres communicantes.',
+        imgs: pics('eurostars'), url: bk('eurostarshaciendavistareal') },
+      { id: 'del-sol', name: 'Hotel Riviera Del Sol', area: 'Hôtel · Centro, Playa del Carmen', rating: '8,4', price: '273 € pour deux · 3 nuits',
+        note: 'Suite Queen. Groupe : 1 916 € pour 6 suites.',
+        imgs: pics('del-sol'), url: bk('riviera-del-sol') },
+      { id: 'amar', name: 'Hotel Amar Inn', area: 'Hôtel · Puerto Morelos', rating: '8,8', price: '334 € pour deux · 3 nuits',
+        note: 'Bungalow, petit-déjeuner compris, annulation gratuite. Groupe : 1 768 €. À 0,8 km du centre.',
+        imgs: pics('amar'), url: bk('amar-inn') },
+      { id: 'acanto', name: 'Acanto Hotel Playa del Carmen', area: 'Hôtel · Centro, Playa del Carmen', rating: '8,4', price: '425 € pour deux · 3 nuits',
+        note: 'Chambre King, petit-déjeuner compris, annulation gratuite. Groupe : 2 253 € pour 2 chambres et 3 suites. À 0,5 km du centre.',
+        imgs: pics('acanto'), url: bk('acanto-boutique') },
+      { id: 'lafitte', name: 'Petit Lafitte Beach Front Hotel & Bungalows', area: 'Hôtel · Playa del Carmen', rating: '8,6', price: '451 € pour deux · 3 nuits',
+        note: 'Chambre classique, petit-déjeuner compris. Groupe : 2 852 € pour 5 chambres. Sur la plage, à 6,1 km du centre.',
+        imgs: pics('lafitte'), url: bk('petit-lafitte') },
     ],
     booking: {
-      label: 'Voir tous les hôtels',
+      label: 'Voir d\'autres logements',
       url: hotels('Playa del Carmen', '2027-04-05', '2027-04-08'),
       note: "Le lien de réservation définitif viendra ici après le vote.",
     },
@@ -125,10 +144,32 @@ const STOPS = [
       note: "Quinta San Carlos, San Pedro Tesistán, Jocotepec : sur la rive du lac de Chapala, à environ 1 h de l'aéroport de Guadalajara.",
     },
     video: '',
+    // Room types and prices from the hotel (rooming list, July 2026, see Notion page
+    // "Hotel Quinta San Carlos - Rooms, Prices & Booking"). Photos from the hotel catalogue.
+    // Euro amounts are approximate (1 MXN = 0.0476 EUR, Nov 22, 2026).
+    hotelTitle: 'Choisir sa chambre',
+    hotelMode: 'pick',
+    hotelIntro: "L'hôtel est choisi : c'est la Quinta San Carlos. Il reste à choisir sa chambre. Cliquez sur celle que vous préférez.",
+    hotelDates: 'Jeudi 8 avril - dimanche 11 avril · 3 nuits',
+    hotelNote: "Prix par chambre et par nuit, pour deux personnes, petit-déjeuner compris, communiqués par l'hôtel en juillet 2026. Les montants en euros sont approximatifs. Personne supplémentaire (11 ans et plus) : 600 MXN par nuit, environ 29 €. La correspondance entre photos et catégories de prix vient du catalogue de l'hôtel et reste à confirmer avec la réception.",
+    hotels: [
+      { id: 'alcoba', name: 'Alcôve ou chambre sans vue', area: 'Petite chambre · lit Queen', price: '≈ 114 € par nuit pour deux',
+        note: '2 400 MXN par nuit · environ 343 € les 3 nuits. Alcôve de 10 m² (1 lit Queen) ou chambre double sans vue (2 lits Queen).', imgs: pics2('alcoba', 2) },
+      { id: 'jardin', name: 'Vue jardin', area: 'Chambre de 16 m² · rez-de-chaussée', price: '≈ 138 € par nuit pour deux',
+        note: '2 900 MXN par nuit · environ 414 € les 3 nuits. 1 ou 2 lits Queen, jusqu\'à 4 personnes.', imgs: pics2('jardin', 6) },
+      { id: 'superior', name: 'Supérieure avec balcon', area: 'Vue jardin et vue partielle sur le lac', price: '≈ 148 € par nuit pour deux',
+        note: '3 100 MXN par nuit · environ 443 € les 3 nuits. 18 m², balcon, 2 lits Queen, jusqu\'à 4 personnes.', imgs: pics2('superior', 4) },
+      { id: 'huerto', name: 'Chambre Huerto', area: 'Vue jardin · côté verger', price: '≈ 148 € par nuit pour deux',
+        note: '3 100 MXN par nuit · environ 443 € les 3 nuits. 2 lits Queen, jusqu\'à 4 personnes.', imgs: pics2('huerto', 1) },
+      { id: 'huerto-suite', name: 'Suite Huerto', area: 'Suite · lit King', price: '≈ 171 € par nuit pour deux',
+        note: '3 600 MXN par nuit · environ 514 € les 3 nuits. Suite avec coin salon, pour 2 personnes.', imgs: pics2('huerto-suite', 2) },
+      { id: 'master', name: 'Master Suite', area: 'Vue lac · 32 m² · jacuzzi sur le balcon', price: '≈ 195 € par nuit pour deux',
+        note: '4 100 MXN par nuit · environ 586 € les 3 nuits. 1 lit King, pour 2 personnes. Seulement 2 suites.', imgs: pics2('master', 3) },
+    ],
     booking: {
-      label: "Chambres à l'hôtel du mariage",
-      url: '',
-      note: "On réserve les chambres directement avec l'hôtel du mariage, le lien suivra.",
+      label: "Réserver par WhatsApp avec l'hôtel",
+      url: 'https://wa.me/523313594278',
+      note: "Pas de réservation en ligne : par téléphone ou WhatsApp avec la réception, code EV-00641. On peut aussi le faire pour vous après le vote.",
     },
     instagram: [
       { label: '#lagodechapala', url: insta('lagodechapala') },
@@ -245,7 +286,7 @@ const STOPS = [
 STOPS.forEach(s => {
   if (!s.hotels || !s.hotels.length) return;
   s.polls = s.polls.filter(p => !p.untilHotels);
-  s.hotelPoll = { id: s.id + '-hotel', type: 'one', cards: true, q: "Choisir l'hôtel", options: s.hotels.map(h => Object.assign({ label: h.name }, h)) };
+  s.hotelPoll = { id: s.id + '-hotel', type: 'one', cards: true, mode: s.hotelMode || 'pm', q: s.hotelTitle || 'Choisir le logement', options: s.hotels.map(h => Object.assign({ label: h.name }, h)) };
 });
 const allPolls = () => STOPS.flatMap(s => (s.hotelPoll ? [s.hotelPoll] : []).concat(s.polls));
 
@@ -269,6 +310,7 @@ const icon = name => '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor"
 
 // ---------- vote storage ----------
 // Shape: { pollId: { voterName: [optionId, ...] } }
+// Plus/minus polls (accommodation): { pollId: { voterName: { optionId: 1 | -1 } } }
 const STORE_KEY = 'mangold_votes_v1';
 const VOTER_KEY = 'mangold_voter';
 let votes = {};
@@ -283,10 +325,10 @@ function saveVotes() {
   }
 }
 const findPoll = id => allPolls().find(p => p.id === id);
-const votersFor = (pollId, optId) => VOTERS.filter(v => ((votes[pollId] || {})[v] || []).includes(optId));
+const votersFor = (pollId, optId) => VOTERS.filter(v => { const x = (votes[pollId] || {})[v]; return Array.isArray(x) && x.includes(optId); });
 
 function castVote(pollId, optId) {
-  if (!voter) { nudgeVoter(); return; }
+  if (!voter) { askVoter(() => castVote(pollId, optId)); return; }
   const poll = findPoll(pollId);
   const mine = ((votes[pollId] = votes[pollId] || {})[voter] || []).slice();
   const had = mine.includes(optId);
@@ -311,7 +353,7 @@ function pollInner(poll) {
       '<span class="fam-opt__bar" style="width:' + (counts[i] / VOTERS.length * 100) + '%"></span>' +
       '<span class="fam-opt__check" aria-hidden="true"></span>' +
       '<span class="fam-opt__text"><span class="fam-opt__label">' + esc(o.label) + '</span><span class="fam-opt__meta">' + esc(o.meta || '') + '</span></span>' +
-      '<span class="fam-opt__who">' + who.map(v => '<span class="fam-dot" title="' + esc(v) + '">' + esc(initials(v)) + '</span>').join('') + '</span>' +
+      '<span class="fam-opt__who">' + dots(who, '') + '</span>' +
       '<span class="fam-opt__count">' + counts[i] + '</span>' +
       '</button>';
   }).join('');
@@ -320,18 +362,81 @@ function pollInner(poll) {
     '<div class="fam-poll__opts">' + rows + '</div>' +
     '<p class="fam-poll__foot">' + voted + ' sur ' + VOTERS.length + ' ont voté</p>';
 }
-// Hotel listings: one card per hotel, each with its own vote button
+// ---------- accommodation: plus / minus votes + live graph ----------
+const pmOf = (pollId, v) => { const x = (votes[pollId] || {})[v]; return x && !Array.isArray(x) ? x : {}; };
+function pmTally(poll) {
+  if (poll.mode === 'pick') return poll.options.map(o => { const plus = votersFor(poll.id, o.id); return { o, plus, minus: [], score: plus.length }; });
+  return poll.options.map(o => {
+    const plus = VOTERS.filter(v => pmOf(poll.id, v)[o.id] === 1);
+    const minus = VOTERS.filter(v => pmOf(poll.id, v)[o.id] === -1);
+    return { o, plus, minus, score: plus.length - minus.length };
+  });
+}
+function castPM(pollId, optId, val) {
+  if (!voter) { askVoter(() => castPM(pollId, optId, val)); return; }
+  votes[pollId] = votes[pollId] || {};
+  const mine = Object.assign({}, pmOf(pollId, voter));
+  if (mine[optId] === val) delete mine[optId]; else mine[optId] = val;
+  votes[pollId][voter] = mine;
+  saveVotes();
+  renderPoll(pollId);
+}
+const dots = (names, cls) => names.map(v => '<span class="fam-dot ' + cls + '">' + esc(v) + '</span>').join('');
+const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+
+// The vote row of one card
+function pmRow(poll, t) {
+  if (poll.mode === 'pick') {
+    const mine = voter && t.plus.includes(voter);
+    return '<div class="fam-pm__row"><button type="button" class="fam-hotel__btn' + (mine ? ' is-on' : '') + '" data-poll="' + poll.id + '" data-opt="' + esc(t.o.id) + '" aria-pressed="' + (mine ? 'true' : 'false') + '">' + (mine ? 'Mon choix ✓' : 'Je choisis') + '</button>' +
+      '<span class="fam-pm__score" title="Nombre de voix">' + t.plus.length + '</span></div>' +
+      (t.plus.length ? '<p class="fam-pm__names"><span>Choix</span>' + dots(t.plus, 'fam-dot--plus') + '</p>' : '<p class="fam-pm__names fam-pm__names--none">Personne pour l\'instant</p>');
+  }
+  const my = voter ? pmOf(poll.id, voter)[t.o.id] : 0;
+  const btn = (val, sym, label, n) => '<button type="button" class="fam-pm fam-pm--' + (val > 0 ? 'plus' : 'minus') + (my === val ? ' is-on' : '') + '" data-poll="' + poll.id + '" data-opt="' + esc(t.o.id) + '" data-pm="' + val + '" aria-pressed="' + (my === val) + '" aria-label="' + label + '"><b>' + sym + '</b><span>' + n + '</span></button>';
+  const names = (label, list, cls) => list.length ? '<p class="fam-pm__names"><span>' + label + '</span>' + dots(list, cls) + '</p>' : '';
+  return '<div class="fam-pm__row">' + btn(1, '+', 'Plus', t.plus.length) + btn(-1, '−', 'Moins', t.minus.length) +
+    '<span class="fam-pm__score" title="Score total">' + signed(t.score) + '</span></div>' +
+    (t.plus.length || t.minus.length
+      ? names('Pour', t.plus, 'fam-dot--plus') + names('Contre', t.minus, 'fam-dot--minus')
+      : '<p class="fam-pm__names fam-pm__names--none">Personne n\'a encore voté</p>');
+}
+// The live graph: one line per place, best score first
+function pmGraph(poll) {
+  const tally = pmTally(poll).sort((a, b) => b.score - a.score || b.plus.length - a.plus.length);
+  const any = tally.some(t => t.plus.length || t.minus.length);
+  const best = any ? tally[0].score : null;
+  const n = VOTERS.length;
+  const rows = tally.map(t =>
+    '<div class="fam-graph__row' + (poll.mode === 'pick' ? ' fam-graph__row--pick' : '') + (any && t.score === best && t.plus.length ? ' is-lead' : '') + '">' +
+      '<span class="fam-graph__name">' + esc(t.o.name) + '<span class="fam-graph__who">' + dots(t.plus, 'fam-dot--plus') + dots(t.minus, 'fam-dot--minus') + '</span></span>' +
+      '<span class="fam-graph__bars">' +
+        '<span class="fam-graph__half fam-graph__half--minus"><i style="width:' + (t.minus.length / n * 100) + '%"></i></span>' +
+        '<span class="fam-graph__half fam-graph__half--plus"><i style="width:' + (t.plus.length / n * 100) + '%"></i></span>' +
+      '</span>' +
+      (poll.mode === 'pick' ? '' : '<span class="fam-graph__nums"><b class="p">+' + t.plus.length + '</b><b class="m">−' + t.minus.length + '</b></span>') +
+      '<span class="fam-graph__score">' + (poll.mode === 'pick' ? t.score : signed(t.score)) + '</span>' +
+    '</div>').join('');
+  const pick = poll.mode === 'pick';
+  const voted = pick ? VOTERS.filter(v => ((votes[poll.id] || {})[v] || []).length).length : VOTERS.filter(v => Object.keys(pmOf(poll.id, v)).length).length;
+  return '<div class="fam-graph__head"><h4>Résultat en direct</h4><span class="fam-poll__kind">' + voted + ' sur ' + n + ' ont voté</span></div>' +
+    (pick ? '<div class="fam-graph__legend"><span><i class="p"></i>Nombre de voix</span></div>' : '<div class="fam-graph__legend"><span><i class="m"></i>Moins</span><span><i class="p"></i>Plus</span><span class="s">Score = plus − moins</span></div>') + rows;
+}
 function hotelCards(poll) {
-  const counts = poll.options.map(o => votersFor(poll.id, o.id).length);
-  const top = Math.max(...counts);
-  return poll.options.map((h, i) => {
-    const who = votersFor(poll.id, h.id);
-    const mine = voter && who.includes(voter);
-    const lead = top > 0 && counts[i] === top;
-    const img = h.img
-      ? '<div class="fam-hotel__img"><img src="' + esc(h.img) + '" alt="' + esc(h.name) + '" loading="lazy" onerror="this.parentNode.classList.add(\'ph\');this.parentNode.dataset.label=\'Photo à venir\';this.remove()" /></div>'
+  return pmTally(poll).map(t => {
+    const h = t.o;
+    const list = h.imgs || (h.img ? [h.img] : []);
+    const img = list.length
+      ? '<div class="fam-hotel__img fam-slider" data-slides="' + esc(list.join('|')) + '" data-at="0">' +
+          '<img src="' + esc(list[0]) + '" alt="' + esc(h.name) + '" loading="lazy" />' +
+          (list.length > 1
+            ? '<button type="button" class="fam-slider__nav fam-slider__nav--prev" data-slide="-1" aria-label="Photo précédente">‹</button>' +
+              '<button type="button" class="fam-slider__nav fam-slider__nav--next" data-slide="1" aria-label="Photo suivante">›</button>' +
+              '<span class="fam-slider__count">1 / ' + list.length + '</span>'
+            : '') +
+        '</div>'
       : '<div class="fam-hotel__img ph" data-label="Photo"></div>';
-    return '<article class="fam-hotel' + (mine ? ' is-mine' : '') + (lead ? ' is-lead' : '') + '">' + img +
+    return '<article class="fam-hotel">' + img +
       '<div class="fam-hotel__body">' +
         '<p class="fam-mini">' + esc(h.area || '') + (h.rating ? ' · ' + esc(h.rating) + ' / 10' : '') + '</p>' +
         '<h4>' + esc(h.name) + '</h4>' +
@@ -339,29 +444,37 @@ function hotelCards(poll) {
         (h.note ? '<p class="fam-hotel__note">' + esc(h.note) + '</p>' : '') +
         (h.url ? '<a class="fam-hotel__link" href="' + esc(h.url) + '" target="_blank" rel="noopener">Voir sur Booking.com →</a>' : '') +
       '</div>' +
-      '<div class="fam-hotel__vote">' +
-        '<button type="button" class="fam-hotel__btn" data-poll="' + poll.id + '" data-opt="' + esc(h.id) + '" aria-pressed="' + (mine ? 'true' : 'false') + '">' + (mine ? 'Mon vote ✓' : 'Voter') + '</button>' +
-        '<span class="fam-opt__who">' + who.map(v => '<span class="fam-dot" title="' + esc(v) + '">' + esc(initials(v)) + '</span>').join('') + '</span>' +
-        '<span class="fam-opt__count">' + counts[i] + '</span>' +
-      '</div>' +
+      '<div class="fam-hotel__vote" data-pm-row="' + poll.id + '/' + esc(h.id) + '">' + pmRow(poll, t) + '</div>' +
     '</article>';
   }).join('');
 }
 function hotelSection(s) {
   if (!s.hotels) return '';
-  const head = '<div class="fam-hotels__head"><h3 class="fam-h3">Choisir l\'hôtel</h3><p class="fam-stop__dates">' + esc(s.hotelDates || s.dates) + '</p></div>';
-  if (!s.hotelPoll) {
-    const slot = '<article class="fam-hotel fam-hotel--empty"><div class="fam-hotel__img ph" data-label="Photo"></div><div class="fam-hotel__body"><p class="fam-mini">Booking.com</p><h4>Hôtel à ajouter</h4><p class="fam-hotel__note">Nom, prix pour les 3 nuits et lien.</p></div><div class="fam-hotel__vote"><span class="fam-hotel__btn is-off">Voter</span></div></article>';
-    return '<section class="fam-hotels">' + head + '<div class="fam-hotels__grid">' + slot + slot + slot + '</div></section>';
-  }
-  return '<section class="fam-hotels">' + head + '<div class="fam-hotels__grid" data-poll-box="' + s.hotelPoll.id + '">' + hotelCards(s.hotelPoll) + '</div>' +
-    (s.hotelNote ? '<p class="fam-book__note">' + esc(s.hotelNote) + '</p>' : '') + '</section>';
+  const head = '<div class="fam-hotels__head"><h3 class="fam-h3">' + esc(s.hotelTitle || 'Choisir le logement') + '</h3><p class="fam-stop__dates">' + esc(s.hotelDates || s.dates) + '</p></div>';
+  const slot = '<article class="fam-hotel fam-hotel--empty"><div class="fam-hotel__img ph" data-label="Photo"></div><div class="fam-hotel__body"><p class="fam-mini">Booking.com</p><h4>Logement à ajouter</h4><p class="fam-hotel__note">Nom, prix pour les 3 nuits et lien.</p></div></article>';
+  const slots = slot.repeat(s.hotelSlots || (s.hotelPoll ? 0 : 3));
+  if (!s.hotelPoll) return '<section class="fam-hotels">' + head + '<div class="fam-hotels__grid">' + slots + '</div></section>';
+  return '<section class="fam-hotels">' + head +
+    '<p class="fam-where__note">' + esc(s.hotelIntro || 'Donnez un plus ou un moins à chaque logement. Le graphique se met à jour à chaque clic.') + '</p>' +
+    '<div class="fam-hotels__grid">' + hotelCards(s.hotelPoll) + slots + '</div>' +
+    (s.hotelNote ? '<p class="fam-book__note">' + esc(s.hotelNote) + '</p>' : '') +
+    '<div class="fam-graph" data-graph="' + s.hotelPoll.id + '" aria-live="polite">' + pmGraph(s.hotelPoll) + '</div></section>';
 }
 
 function renderPoll(id) {
-  const el = document.querySelector('[data-poll-box="' + id + '"]');
   const poll = findPoll(id);
-  if (el) el.innerHTML = poll.cards ? hotelCards(poll) : pollInner(poll);
+  if (poll.cards) {
+    // Update only the vote rows and the graph, so the photos do not reload
+    pmTally(poll).forEach(t => {
+      const row = document.querySelector('[data-pm-row="' + id + '/' + t.o.id + '"]');
+      if (row) row.innerHTML = pmRow(poll, t);
+    });
+    const g = document.querySelector('[data-graph="' + id + '"]');
+    if (g) g.innerHTML = pmGraph(poll);
+    return;
+  }
+  const el = document.querySelector('[data-poll-box="' + id + '"]');
+  if (el) el.innerHTML = pollInner(poll);
 }
 
 function stopHtml(s, i) {
@@ -374,7 +487,7 @@ function stopHtml(s, i) {
 
   const vid = youtubeId(s.video);
   const video = vid
-    ? '<div class="fam-video"><iframe src="https://www.youtube-nocookie.com/embed/' + vid + '" title="' + esc(s.title) + ' vidéo" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+    ? '<div class="fam-video"><iframe src="https://www.youtube-nocookie.com/embed/' + vid + '" title="' + esc(s.title) + ' vidéo" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' + (s.videoLabel ? '<p class="fam-book__note">' + esc(s.videoLabel) + '</p>' : '')
     : '<div class="fam-video fam-video--empty"><span class="fam-video__play" aria-hidden="true"></span><span>Vidéo YouTube · à venir</span></div>';
 
   const li = l => '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a></li>';
@@ -384,6 +497,7 @@ function stopHtml(s, i) {
 
   const polls = s.polls.length
     ? s.polls.map(p => '<div class="fam-poll" data-poll-box="' + p.id + '">' + pollInner(p) + '</div>').join('')
+    : s.hotelPoll ? '<div class="fam-poll fam-poll--none"><h4>Le vote est plus haut</h4><p class="fam-poll__hint">Choisissez votre chambre dans la liste, le résultat s\'affiche en direct.</p></div>'
     : '<div class="fam-poll fam-poll--none"><h4>Rien à voter ici</h4><p class="fam-poll__hint">Ici, tout est décidé. Il ne reste plus qu\'à danser.</p></div>';
 
   return '<article class="fam-stop fam-stop--' + s.color + '" id="stop-' + s.id + '">' +
@@ -450,11 +564,62 @@ function renderVoter() {
   document.getElementById('famVoterChips').innerHTML = VOTERS.map(v =>
     '<button type="button" class="fam-chip' + (v === voter ? ' is-on' : '') + '" data-voter="' + esc(v) + '" aria-pressed="' + (v === voter) + '">' + esc(v) + '</button>').join('');
 }
-function nudgeVoter() {
-  const bar = document.getElementById('famVoter');
-  bar.classList.remove('is-nudge');
-  void bar.offsetWidth; // restart the animation
-  bar.classList.add('is-nudge');
+function setVoter(v) {
+  voter = v;
+  if (voter) localStorage.setItem(VOTER_KEY, voter); else localStorage.removeItem(VOTER_KEY);
+  renderVoter();
+  allPolls().forEach(p => renderPoll(p.id));
+}
+// First vote without a name: ask "Qui êtes-vous ?", then apply the vote
+let pendingVote = null;
+function askVoter(then, welcome) {
+  pendingVote = then || null;
+  let dlg = document.getElementById('famWho');
+  if (!dlg) {
+    dlg = document.createElement('div');
+    dlg.id = 'famWho'; dlg.className = 'fam-who';
+    dlg.innerHTML = '<div class="fam-who__box" role="dialog" aria-modal="true" aria-label="Qui êtes-vous ?"><p class="page__label" data-who-label></p><h3>Qui êtes-vous ?</h3>' +
+      '<p class="fam-who__lead" data-who-lead></p>' +
+      '<div class="fam-who__names">' + VOTERS.map(v => '<button type="button" data-who="' + esc(v) + '">' + esc(v) + '</button>').join('') + '</div>' +
+      '<button type="button" class="fam-who__close" data-who-close>Annuler</button></div>';
+    document.body.appendChild(dlg);
+  }
+  // On arrival the name is required (no cancel); before a vote it can be cancelled
+  dlg.classList.toggle('is-welcome', !!welcome);
+  dlg.querySelector('[data-who-label]').textContent = welcome ? 'Bienvenidos · Bienvenue' : 'Avant de voter';
+  dlg.querySelector('[data-who-lead]').textContent = welcome ? 'Choisissez votre prénom pour voter sur le voyage.' : '';
+  dlg.classList.add('is-open');
+}
+
+// A little fiesta: Mexican symbols fly up from where the name was clicked
+function fiesta(x, y) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const symbols = ['🌵', '🌮', '🪅', '🌶️', '🎺', '💃', '🇲🇽', '🌺', '🍹', '🪇'];
+  const layer = document.createElement('div');
+  layer.className = 'fam-fiesta';
+  for (let i = 0; i < 26; i++) {
+    const el = document.createElement('span');
+    el.textContent = symbols[i % symbols.length];
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    el.style.fontSize = (22 + Math.random() * 22) + 'px';
+    el.style.setProperty('--dx', (Math.random() * 2 - 1) * Math.min(420, window.innerWidth * 0.45) + 'px');
+    el.style.setProperty('--dy', -(180 + Math.random() * Math.min(520, window.innerHeight * 0.6)) + 'px');
+    el.style.setProperty('--rot', (Math.random() * 2 - 1) * 260 + 'deg');
+    el.style.animationDelay = (Math.random() * 0.25) + 's';
+    el.style.animationDuration = (1.5 + Math.random() * 0.9) + 's';
+    layer.appendChild(el);
+  }
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 3200);
+}
+
+function slide(box, dir) {
+  const list = box.dataset.slides.split('|');
+  const at = (Number(box.dataset.at) + dir + list.length) % list.length;
+  box.dataset.at = at;
+  box.querySelector('img').src = list[at];
+  box.querySelector('.fam-slider__count').textContent = (at + 1) + ' / ' + list.length;
 }
 
 renderRibbon();
@@ -462,14 +627,36 @@ document.getElementById('famTimeline').innerHTML = STOPS.map(stopHtml).join('');
 renderVoter();
 
 document.addEventListener('click', e => {
-  const chip = e.target.closest('[data-voter]');
-  if (chip) {
-    voter = chip.dataset.voter === voter ? null : chip.dataset.voter;
-    if (voter) localStorage.setItem(VOTER_KEY, voter); else localStorage.removeItem(VOTER_KEY);
-    renderVoter();
-    allPolls().forEach(p => renderPoll(p.id));
+  const nav = e.target.closest('[data-slide]');
+  if (nav) { slide(nav.closest('.fam-slider'), Number(nav.dataset.slide)); return; }
+  const who = e.target.closest('[data-who]');
+  const dlg = document.getElementById('famWho');
+  if (who) {
+    dlg.classList.remove('is-open');
+    setVoter(who.dataset.who);
+    fiesta(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
+    if (pendingVote) { const go = pendingVote; pendingVote = null; go(); }
     return;
   }
+  if (dlg && !dlg.classList.contains('is-welcome') && (e.target === dlg || e.target.closest('[data-who-close]'))) { dlg.classList.remove('is-open'); pendingVote = null; return; }
+  const chip = e.target.closest('[data-voter]');
+  if (chip) { setVoter(chip.dataset.voter === voter ? null : chip.dataset.voter); return; }
   const opt = e.target.closest('[data-opt]');
-  if (opt) castVote(opt.dataset.poll, opt.dataset.opt);
+  if (opt && opt.dataset.pm) castPM(opt.dataset.poll, opt.dataset.opt, Number(opt.dataset.pm));
+  else if (opt) castVote(opt.dataset.poll, opt.dataset.opt);
 });
+
+// Swipe left / right on a photo
+let swipeX = null;
+document.addEventListener('touchstart', e => { swipeX = e.target.closest('.fam-slider') ? e.touches[0].clientX : null; }, { passive: true });
+document.addEventListener('touchend', e => {
+  const box = e.target.closest('.fam-slider');
+  if (box && swipeX !== null && box.dataset.slides.includes('|')) {
+    const dx = e.changedTouches[0].clientX - swipeX;
+    if (Math.abs(dx) > 40) slide(box, dx < 0 ? 1 : -1);
+  }
+  swipeX = null;
+}, { passive: true });
+
+// On arrival: ask who is visiting (only when no name is remembered on this device)
+if (!voter) askVoter(null, true);

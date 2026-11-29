@@ -242,3 +242,121 @@
   .fam-where__aerial, .fam-where__map, .fam-where__map iframe { min-height: 240px; }
   .fam-where--solo .fam-where__map { aspect-ratio: auto; }
 }
+
+/* ====== Plus / minus votes on the accommodation cards ====== */
+.fam-hotel__vote { grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 8px; }
+.fam-pm {
+  font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  background: var(--cream); border: 1px solid var(--cream-deep); padding: 7px 12px 7px 10px; color: var(--forest);
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.fam-pm b { font-family: var(--serif); font-size: 22px; font-weight: 500; line-height: 1; width: 14px; text-align: center; }
+.fam-pm span { font-size: 13px; min-width: 8px; }
+.fam-pm--plus b { color: var(--forest-soft); }
+.fam-pm--minus b { color: var(--rosa); }
+.fam-pm--plus:hover { border-color: var(--forest-soft); }
+.fam-pm--minus:hover { border-color: var(--rosa); }
+.fam-pm--plus.is-on { background: var(--forest-soft); border-color: var(--forest-soft); color: #fff; }
+.fam-pm--minus.is-on { background: var(--rosa); border-color: var(--rosa); color: #fff; }
+.fam-pm.is-on b { color: #fff; }
+.fam-dot--plus { background: var(--forest-soft); }
+.fam-dot--minus { background: var(--rosa); }
+.fam-pm__score { font-family: var(--serif); font-size: 26px; color: var(--wood); min-width: 34px; text-align: right; }
+
+/* ====== Live graph ====== */
+.fam-graph { margin-top: 24px; background: var(--cream-warm); border: 1px solid var(--cream-deep); padding: 22px 22px 16px; }
+.fam-graph__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.fam-graph h4 { font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--forest); }
+.fam-graph__legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 14px; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sage); }
+.fam-graph__legend i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; }
+.fam-graph__legend i.p, .fam-graph__half--plus i { background: var(--forest-soft); }
+.fam-graph__legend i.m, .fam-graph__half--minus i { background: var(--rosa); }
+.fam-graph__legend .s { margin-left: auto; }
+.fam-graph__row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) auto 52px; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--cream-deep); }
+.fam-graph__name { font-family: var(--serif); font-size: 18px; line-height: 1.25; color: var(--forest); }
+.fam-graph__bars { display: grid; grid-template-columns: 1fr 1fr; height: 22px; background: rgba(150,120,78,0.10); position: relative; }
+.fam-graph__bars::after { content: ''; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--wood); }
+.fam-graph__half { display: flex; height: 100%; }
+.fam-graph__half--minus { justify-content: flex-end; }
+.fam-graph__half i { display: block; height: 100%; transition: width .35s ease; }
+.fam-graph__nums { font-size: 13px; white-space: nowrap; display: inline-flex; gap: 8px; }
+.fam-graph__nums b { font-weight: 500; }
+.fam-graph__nums .p { color: var(--forest-soft); }
+.fam-graph__nums .m { color: var(--rosa); }
+.fam-graph__score { font-family: var(--serif); font-size: 30px; line-height: 1; text-align: right; color: var(--wood); }
+.fam-graph__row.is-lead .fam-graph__score { color: var(--rosa); }
+.fam-graph__row.is-lead .fam-graph__name::after { content: 'En tête'; display: inline-block; margin-left: 10px; font-family: var(--sans); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: #fff; background: var(--rosa); padding: 3px 8px; vertical-align: middle; }
+@media (max-width: 900px) {
+  .fam-graph { padding: 18px 14px 12px; }
+  .fam-graph__row { grid-template-columns: minmax(0, 1fr) auto 44px; gap: 6px 10px; }
+  .fam-graph__name { grid-column: 1 / -1; }
+  .fam-graph__legend .s { margin-left: 0; }
+}
+
+/* ====== Big picture (maps at the top) ====== */
+.fam-big { max-width: 1100px; margin: 64px auto 40px; padding: 0 24px; text-align: center; }
+.fam-big__title { font-size: clamp(32px, 4.5vw, 52px); line-height: 1.05; margin-bottom: 28px; }
+.fam-big__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 20px; align-items: start; }
+.fam-big figure { margin: 0; background: #fff; border: 1px solid var(--cream-deep); padding: 10px 10px 0; }
+.fam-big img { width: 100%; }
+.fam-big figcaption { font-family: var(--serif); font-size: 17px; color: var(--forest); padding: 12px 6px 14px; }
+@media (max-width: 900px) { .fam-big__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ====== Photo slider on the accommodation cards ====== */
+.fam-slider { position: relative; }
+.fam-slider__nav {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%;
+  border: 0; cursor: pointer; background: rgba(230,227,222,0.92); color: var(--forest);
+  font-family: var(--serif); font-size: 26px; line-height: 1; padding: 0 0 4px; transition: background .2s ease;
+}
+.fam-slider__nav:hover { background: #fff; }
+.fam-slider__nav--prev { left: 10px; }
+.fam-slider__nav--next { right: 10px; }
+.fam-slider__count { position: absolute; right: 10px; bottom: 10px; background: rgba(17,41,23,0.75); color: #fff; font-size: 11px; letter-spacing: 0.08em; padding: 3px 9px; border-radius: 99px; }
+
+/* ====== Names of who voted ====== */
+.fam-dot { width: auto; height: auto; border-radius: 99px; padding: 3px 9px; font-size: 11px; letter-spacing: 0.02em; white-space: nowrap; }
+.fam-opt__who { max-width: 170px; }
+.fam-hotel__vote { display: block; min-height: 0; padding: 12px 18px 14px; }
+.fam-pm__row { display: flex; align-items: center; gap: 8px; }
+.fam-pm__score { margin-left: auto; }
+.fam-pm__names { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 8px; }
+.fam-pm__names > span:first-child { font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sage); width: 52px; }
+.fam-pm__names--none { font-size: 12px; color: var(--sage); }
+.fam-graph__who { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; font-family: var(--sans); }
+.fam-graph__row.is-lead .fam-graph__name::after { content: none; }
+.fam-graph__row.is-lead .fam-graph__score::before { content: 'En tête'; display: block; font-family: var(--sans); font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rosa); margin-bottom: 3px; }
+
+/* ====== "Qui êtes-vous ?" dialog ====== */
+.fam-who { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(17,41,23,0.6); }
+.fam-who.is-open { display: flex; }
+.fam-who__box { background: var(--cream); padding: 34px 28px 24px; max-width: 420px; width: 100%; text-align: center; }
+.fam-who__box h3 { font-size: 34px; margin-bottom: 22px; }
+.fam-who__names { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fam-who__names button { font: inherit; font-family: var(--serif); font-size: 20px; padding: 14px 8px; cursor: pointer; background: var(--cream-warm); border: 1px solid var(--cream-deep); color: var(--forest); transition: background .2s ease, color .2s ease; }
+.fam-who__names button:hover { background: var(--rosa); border-color: var(--rosa); color: #fff; }
+.fam-who__close { margin-top: 18px; background: none; border: 0; cursor: pointer; font: inherit; font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--sage); }
+
+/* ====== "Je choisis" (room vote) ====== */
+.fam-hotel__btn.is-on { background: var(--rosa); border-color: var(--rosa); color: #fff; }
+.fam-graph__row--pick { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) 52px; }
+.fam-graph__row--pick .fam-graph__bars { grid-template-columns: 0fr 1fr; }
+.fam-graph__row--pick .fam-graph__bars::after { content: none; }
+.fam-hotel__price { font-size: 20px; }
+@media (max-width: 900px) { .fam-graph__row--pick { grid-template-columns: minmax(0, 1fr) 44px; } }
+
+/* ====== Welcome pop-up + fiesta effect ====== */
+.fam-who__lead { font-size: 15px; color: var(--forest-soft); margin: -10px 0 20px; }
+.fam-who__lead:empty { display: none; }
+.fam-who.is-welcome .fam-who__close { display: none; }
+.fam-who.is-welcome .fam-who__box { border-top: 4px solid var(--rosa); }
+.fam-who__names { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 480px) { .fam-who__names { grid-template-columns: 1fr 1fr; } }
+.fam-fiesta { position: fixed; inset: 0; z-index: 300; pointer-events: none; overflow: hidden; }
+.fam-fiesta span { position: absolute; line-height: 1; opacity: 0; animation: famFiesta 2s cubic-bezier(.15,.7,.3,1) forwards; }
+@keyframes famFiesta {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+  12%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(var(--rot)); }
+}
