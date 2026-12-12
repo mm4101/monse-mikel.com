@@ -1303,3 +1303,25 @@ html { scroll-behavior: smooth; }
 .rooms-book__steps li + li { margin-top: 8px; }
 .rooms-book__deadline { margin-bottom: 18px; }
 .rooms-book__deadline { display: inline-block; padding: 10px 18px; border: 1px solid var(--wood); background: var(--cream-warm); }
+
+/* ====== CONFIRM-BY CALL TO ACTION ====== */
+.confirm-cta__wrap { max-width: 1160px; margin: -24px auto 56px; padding: 0 24px; }
+.confirm-cta { display: flex; align-items: center; gap: 32px; padding: 30px 36px; background: var(--rosa); color: var(--cream); text-decoration: none; box-shadow: 0 16px 36px rgba(147, 46, 80, 0.22); transition: transform .3s ease, box-shadow .3s ease; }
+.confirm-cta:hover { transform: translateY(-2px); box-shadow: 0 22px 44px rgba(147, 46, 80, 0.3); }
+.confirm-cta__text { flex: 1; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.confirm-cta__badge { align-self: flex-start; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; padding: 5px 10px; border: 1px solid rgba(230, 227, 222, 0.6); }
+.confirm-cta__title { font-family: var(--serif); font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; }
+.confirm-cta__desc { font-size: 15px; line-height: 1.6; opacity: 0.92; }
+.confirm-cta__btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 14px; padding: 18px 26px; background: var(--cream); color: var(--rosa); font-size: 12px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; white-space: nowrap; }
+.cta-arrow { width: 28px; height: 14px; flex: 0 0 auto; animation: cta-nudge 1.3s ease-in-out infinite; }
+@keyframes cta-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(7px); } }
+@media (prefers-reduced-motion: reduce) { .cta-arrow { animation: none; } }
+.rooms-banner__cta { display: inline-flex; align-items: center; gap: 12px; }
+.rooms-banner__badge { color: #E9B7C6; }
+@media (max-width: 800px) {
+  .confirm-cta { flex-direction: column; align-items: stretch; gap: 20px; padding: 26px 22px; }
+  .confirm-cta__text { text-align: center; }
+  .confirm-cta__badge { align-self: center; }
+  .confirm-cta__btn { justify-content: center; }
+  .rooms-banner__cta { justify-content: center; }
+}
