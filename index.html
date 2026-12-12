@@ -52,6 +52,7 @@
         <a class='active' data-i18n='nav_home' data-page='index.html' href='/'>Home</a>
         <a data-i18n='nav_flights' data-page='vuelos.html' href='/vuelos'>Flights</a>
         <a data-i18n='nav_info' data-page='informacion.html' href='/informacion'>Information</a>
+        <a data-i18n='nav_stay' data-page='habitaciones.html' href='/habitaciones'>Accommodation</a>
         <a data-i18n='nav_rsvp' data-page='rsvp.html' href='/rsvp'>RSVP</a>
         <a data-i18n='nav_recos' data-page='recomendaciones.html' href='/recomendaciones'>Recommendations</a>
         <a data-i18n='nav_gifts' data-page='lista-de-regalos.html' href='/lista-de-regalos'>Gifts</a>
@@ -131,7 +132,7 @@
     <p class="countries__count" id="countriesCount"></p>
     <p class="countries__asof" id="countriesAsof"></p>
     <div class="countries__grid" id="countriesGrid"></div>
-    <p class="countries__note" id="countriesNote" data-i18n="countries_note">4 of our guests hold dual nationality.</p>
+    <p class="countries__note" id="countriesNote" data-i18n="countries_note">6 of our guests hold dual nationality.</p>
   </section>
 
   <!-- RSVP INVITE (home): register again + ASAP reminder for anyone still deciding -->
@@ -201,6 +202,19 @@
       </div>
       <div class="venue-img venue-img--square"><img src="images/venue-2.jpg" alt="Quinta San Carlos suite interior" loading="lazy" /></div>
     </div>
+
+    <!-- ROOMS BANNER: points guests to the rooms, prices and booking page -->
+    <aside class="rooms-banner rooms-banner--venue">
+      <a class="rooms-banner__inner" href="/habitaciones">
+        <span class="rooms-banner__photo"><img src="images/rooms/master-1.jpg" alt="" loading="lazy" /></span>
+        <span class="rooms-banner__text">
+          <span class="rooms-banner__badge" data-i18n="rooms_banner_badge">New · Where to stay</span>
+          <span class="rooms-banner__title" data-i18n="rooms_banner_title">See the rooms and book your stay</span>
+          <span class="rooms-banner__desc" data-i18n="rooms_banner_desc">Photos and prices of the rooms at Quinta San Carlos, how to book, and cheaper options 10 minutes away.</span>
+        </span>
+        <span class="rooms-banner__cta" data-i18n="rooms_banner_cta">View rooms</span>
+      </a>
+    </aside>
 
     <div class="venue__map">
       <p class="venue__label venue__label--center" data-i18n="map_label">How to find us</p>
@@ -450,6 +464,7 @@
           <li><a data-i18n='nav_home' href='/'>Home</a></li>
           <li><a data-i18n='nav_flights' href='/vuelos'>Flights</a></li>
           <li><a data-i18n='nav_info' href='/informacion'>Information</a></li>
+          <li><a data-i18n='nav_stay' href='/habitaciones'>Accommodation</a></li>
           <li><a data-i18n='nav_rsvp' href='/rsvp'>RSVP</a></li>
           <li><a data-i18n='nav_recos' href='/recomendaciones'>Recommendations</a></li>
           <li><a data-i18n='nav_gifts' href='/lista-de-regalos'>Gifts</a></li>

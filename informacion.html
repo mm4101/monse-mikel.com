@@ -36,6 +36,7 @@
         <a data-i18n='nav_home' data-page='index.html' href='/'>Home</a>
         <a data-i18n='nav_flights' data-page='vuelos.html' href='/vuelos'>Flights</a>
         <a data-i18n='nav_info' data-page='informacion.html' href='/informacion'>Information</a>
+        <a data-i18n='nav_stay' data-page='habitaciones.html' href='/habitaciones'>Accommodation</a>
         <a data-i18n='nav_rsvp' data-page='rsvp.html' href='/rsvp'>RSVP</a>
         <a data-i18n='nav_recos' data-page='recomendaciones.html' href='/recomendaciones'>Recommendations</a>
         <a data-i18n='nav_gifts' data-page='lista-de-regalos.html' href='/lista-de-regalos'>Gifts</a>
@@ -61,6 +62,19 @@
       <h1 class="page__title" data-i18n="info_title">Information</h1>
       <p class="page__lead" data-i18n="info_lead">Everything you need to plan the trip. We can't wait to welcome you to Mexico.</p>
     </header>
+
+    <!-- ROOMS BANNER: points guests to the rooms, prices and booking page -->
+    <aside class="rooms-banner rooms-banner--page">
+      <a class="rooms-banner__inner" href="/habitaciones">
+        <span class="rooms-banner__photo"><img src="images/rooms/master-1.jpg" alt="" loading="lazy" /></span>
+        <span class="rooms-banner__text">
+          <span class="rooms-banner__badge" data-i18n="rooms_banner_badge">New · Where to stay</span>
+          <span class="rooms-banner__title" data-i18n="rooms_banner_title">See the rooms and book your stay</span>
+          <span class="rooms-banner__desc" data-i18n="rooms_banner_desc">Photos and prices of the rooms at Quinta San Carlos, how to book, and cheaper options 10 minutes away.</span>
+        </span>
+        <span class="rooms-banner__cta" data-i18n="rooms_banner_cta">View rooms</span>
+      </a>
+    </aside>
 
     <div class="divider">
       <svg viewBox="0 0 180 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="0.7" stroke-linecap="round">
@@ -120,6 +134,7 @@
           <h3 data-i18n="info_stay_title">Where to stay</h3>
           <p data-i18n-html="info_stay_p2">Arriving before Thursday (April 8)? Enjoy <strong>Guadalajara</strong> first, then move to <strong>Lake Chapala</strong> (Ajijic, Jocotepec, Chapala) on Friday (April 9) - about 1h15 by car from the city center.</p>
           <p data-i18n-html="info_stay_p1">Best option: book directly at <strong>Quinta San Carlos</strong> from <strong>Thursday (April 8) to Sunday (April 11)</strong> - 150+ rooms right at the venue, so you're on site for the full experience.</p>
+          <p class="stay-rooms-link"><a class="btn btn--outline" href="/habitaciones" data-i18n="info_stay_rooms">See the rooms and prices</a></p>
           <p data-i18n-html="info_stay_p4">Would you like to stay at the wedding venue? Send us a WhatsApp message and we'll help with your request - scan a code or tap a name.</p>
           <div class="stay-contact">
             <a class="stay-contact__item" href="https://wa.me/491605955115" target="_blank" rel="noopener">
@@ -200,6 +215,7 @@
           <li><a data-i18n='nav_home' href='/'>Home</a></li>
           <li><a data-i18n='nav_flights' href='/vuelos'>Flights</a></li>
           <li><a data-i18n='nav_info' href='/informacion'>Information</a></li>
+          <li><a data-i18n='nav_stay' href='/habitaciones'>Accommodation</a></li>
           <li><a data-i18n='nav_rsvp' href='/rsvp'>RSVP</a></li>
           <li><a data-i18n='nav_recos' href='/recomendaciones'>Recommendations</a></li>
           <li><a data-i18n='nav_gifts' href='/lista-de-regalos'>Gifts</a></li>

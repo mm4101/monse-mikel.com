@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accommodation · Monse & Mikel</title>
+  <meta name="description" content="The rooms you can book at Quinta San Carlos for our wedding weekend, with photos, prices and how to book." />
+  <!-- Social link previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Monse &amp; Mikel" />
+  <meta property="og:url" content="https://monse-mikel.com/habitaciones" />
+  <meta property="og:title" content="Rooms at Quinta San Carlos · Monse &amp; Mikel" />
+  <meta property="og:description" content="The rooms you can book at Quinta San Carlos for our wedding weekend, with photos, prices and how to book." />
+  <meta property="og:image" content="https://monse-mikel.com/images/og-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rooms at Quinta San Carlos · Monse &amp; Mikel" />
+  <meta name="twitter:description" content="The rooms you can book at Quinta San Carlos for our wedding weekend, with photos, prices and how to book." />
+  <meta name="twitter:image" content="https://monse-mikel.com/images/og-card.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;0,6..96,800;1,6..96,400;1,6..96,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- TOP NAV -->
+  <nav class="topnav">
+    <div class="topnav__inner">
+      <a class='topnav__brand' href='/'>Monse <em>&</em> Mikel</a>
+      <button class="topnav__toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topnav__links">
+        <a data-i18n='nav_home' data-page='index.html' href='/'>Home</a>
+        <a data-i18n='nav_flights' data-page='vuelos.html' href='/vuelos'>Flights</a>
+        <a data-i18n='nav_info' data-page='informacion.html' href='/informacion'>Information</a>
+        <a data-i18n='nav_stay' data-page='habitaciones.html' href='/habitaciones'>Accommodation</a>
+        <a data-i18n='nav_rsvp' data-page='rsvp.html' href='/rsvp'>RSVP</a>
+        <a data-i18n='nav_recos' data-page='recomendaciones.html' href='/recomendaciones'>Recommendations</a>
+        <a data-i18n='nav_gifts' data-page='lista-de-regalos.html' href='/lista-de-regalos'>Gifts</a>
+        <div class="lang-switch">
+          <button data-lang="en" class="active">EN</button>
+          <span>·</span><button data-lang="es">ES</button>
+          <span>·</span><button data-lang="fr">FR</button>
+          <span>·</span><button data-lang="de">DE</button>
+        </div>
+      </div>
+      <div class="topnav__lang lang-switch">
+        <button data-lang="en" class="active">EN</button>
+        <span>·</span><button data-lang="es">ES</button>
+        <span>·</span><button data-lang="fr">FR</button>
+        <span>·</span><button data-lang="de">DE</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <header class="page__header">
+      <p class="page__label" data-i18n="rooms_label">Where to stay</p>
+      <h1 class="page__title page__title--long" data-i18n="rooms_title">Accommodation</h1>
+      <p class="page__lead" data-i18n="rooms_lead"></p>
+    </header>
+
+    <div class="rooms">
+      <p class="rooms__note" data-i18n-html="rooms_note"></p>
+
+      <div class="rooms__grid">
+        <article class="room" id="room-alcoba">
+          <div class="room__gallery">
+            <div class="room__track">
+            <img src="images/rooms/alcoba-1.jpg" alt="" loading="lazy" />
+            <img src="images/rooms/alcoba-2.jpg" alt="" loading="lazy" />
+            </div>
+          <button class="room__nav room__nav--prev" type="button" aria-label="Previous photo">&#8249;</button>
+          <button class="room__nav room__nav--next" type="button" aria-label="Next photo">&#8250;</button>
+          <span class="room__count"><span class="room__idx">1</span> / 2</span>
+          </div>
+          <div class="room__body">
+            <h3 data-i18n="rooms_alcoba_name"></h3>
+            <p class="room__meta" data-i18n="rooms_alcoba_meta"></p>
+            <p class="room__price"><strong>2,400 MXN</strong> <span data-i18n="rooms_per_night">per night</span></p>
+            <p class="room__approx">≈ 114 € · ≈ 125 US$</p>
+            <p class="room__desc" data-i18n="rooms_alcoba_desc"></p>
+          </div>
+        </article>
+
+        <article class="room" id="room-jardin">
+          <div class="room__gallery">
+            <div class="room__track">
+            <img src="images/rooms/jardin-1.jpg" alt="" loading="lazy" />
+            <img src="images/rooms/jardin-2.jpg" alt="" loading="lazy" />
+            <img src="images/rooms/jardin-3.jpg" alt="" loading="lazy" />
+            <img src="images/rooms/jardin-4.jpg" alt="" loading="lazy" />
+            <img src="images/rooms/jardin-5.jpg" alt="" loading="lazy" />
+            <img src="images/rooms/jardin-6.jpg" alt="" loading="lazy" />
+            </div>
+          <button class="room__nav room__nav--prev" type="button" aria-label="Previous photo">&#8249;</button>
+          <button class="room__nav room__nav--next" type="button" aria-label="Next photo">&#8250;</button>
+          <span class="room__count"><span class="room__idx">1</span> / 6</span>
+          </div>
+          <div class="room__body">
+            <h3 data-i18n="rooms_jardin_name"></h3>
+            <p class="room__meta" data-i18n="rooms_jardin_meta"></p>
+            <p class="room__price"><strong>2,900 MXN</strong> <span data-i18n="rooms_per_night">per night</span></p>
+            <p class="room__approx">≈ 138 € · ≈ 151 US$</p>
+            <p class="room__desc" data-i18n="rooms_jardin_desc"></p>
+          </div>
+        </article>
+
+        <article class="room" id="room-superior">
+          <div class="room__gallery">
+            <div class="room__track">
+            <img src="images/rooms/superior-1.jpg" alt="" loading="lazy" />
+            <img src="images/rooms/superior-2.jpg" alt="" loading="lazy" />
+            <img src="images/rooms/superior-3.jpg" alt="" loading="lazy" />
+            <img src="images/rooms/superior-4.jpg" alt="" loading="lazy" />
+            </div>
+          <button class="room__nav room__nav--prev" type="button" aria-label="Previous photo">&#8249;</button>
+          <button class="room__nav room__nav--next" type="button" aria-label="Next photo">&#8250;</button>
+          <span class="room__count"><span class="room__idx">1</span> / 4</span>
+          </div>
+          <div class="room__body">
+            <h3 data-i18n="rooms_superior_name"></h3>
+            <p class="room__meta" data-i18n="rooms_superior_meta"></p>
+            <p class="room__price"><strong>3,100 MXN</strong> <span data-i18n="rooms_per_night">per night</span></p>
+            <p class="room__approx">≈ 148 € · ≈ 162 US$</p>
+            <p class="room__desc" data-i18n="rooms_superior_desc"></p>
+          </div>
+        </article>
+
+        <article class="room" id="room-huerto">
+          <div class="room__gallery">
+            <div class="room__track">
+            <img src="images/rooms/huerto-1.jpg" alt="" loading="lazy" />
+            </div>
+          </div>
+          <div class="room__body">
+            <h3 data-i18n="rooms_huerto_name"></h3>
+            <p class="room__meta" data-i18n="rooms_huerto_meta"></p>
+            <p class="room__price"><strong>3,100 MXN</strong> <span data-i18n="rooms_per_night">per night</span></p>
+            <p class="room__approx">≈ 148 € · ≈ 162 US$</p>
+            <p class="room__desc" data-i18n="rooms_huerto_desc"></p>
+          </div>
+        </article>
+
+        <article class="room" id="room-huerto-suite">
+          <div class="room__gallery">
+            <div class="room__track">
+            <img src="images/rooms/huerto-suite-1.jpg" alt="" loading="lazy" />
+            <img src="images/rooms/huerto-suite-2.jpg" alt="" loading="lazy" />
+            </div>
+          <button class="room__nav room__nav--prev" type="button" aria-label="Previous photo">&#8249;</button>
+          <button class="room__nav room__nav--next" type="button" aria-label="Next photo">&#8250;</button>
+          <span class="room__count"><span class="room__idx">1</span> / 2</span>
+          </div>
+          <div class="room__body">
+            <h3 data-i18n="rooms_huerto_suite_name"></h3>
+            <p class="room__meta" data-i18n="rooms_huerto_suite_meta"></p>
+            <p class="room__price"><strong>3,600 MXN</strong> <span data-i18n="rooms_per_night">per night</span></p>
+            <p class="room__approx">≈ 171 € · ≈ 188 US$</p>
+            <p class="room__desc" data-i18n="rooms_huerto_suite_desc"></p>
+          </div>
+        </article>
+
+        <article class="room" id="room-master">
+          <div class="room__gallery">
+            <div class="room__track">
+            <img src="images/rooms/master-1.jpg" alt="" loading="lazy" />
+            <img src="images/rooms/master-2.jpg" alt="" loading="lazy" />
+            <img src="images/rooms/master-3.jpg" alt="" loading="lazy" />
+            </div>
+          <button class="room__nav room__nav--prev" type="button" aria-label="Previous photo">&#8249;</button>
+          <button class="room__nav room__nav--next" type="button" aria-label="Next photo">&#8250;</button>
+          <span class="room__count"><span class="room__idx">1</span> / 3</span>
+          </div>
+          <div class="room__body">
+            <h3 data-i18n="rooms_master_name"></h3>
+            <p class="room__meta" data-i18n="rooms_master_meta"></p>
+            <p class="room__price"><strong>4,100 MXN</strong> <span data-i18n="rooms_per_night">per night</span></p>
+            <p class="room__approx">≈ 195 € · ≈ 214 US$</p>
+            <p class="room__desc" data-i18n="rooms_master_desc"></p>
+          </div>
+        </article>
+      </div>
+
+      <section class="rooms-book" id="book">
+        <h2 data-i18n="rooms_book_title">How to book</h2>
+        <p data-i18n-html="rooms_book_p1"></p>
+        <p class="rooms-book__code"><span data-i18n="rooms_book_code">Booking code</span> <strong>EV-00641</strong></p>
+        <div class="rooms-book__actions">
+          <a class="btn" href="https://wa.me/523313594278" target="_blank" rel="noopener" data-i18n="rooms_book_wa">WhatsApp the hotel</a>
+          <a class="btn btn--outline" href="tel:+523877635023" data-i18n="rooms_book_call">Call the hotel</a>
+        </div>
+        <ul class="rooms-book__list">
+          <li><span data-i18n="rooms_book_wa_label">WhatsApp</span>: <a href="https://wa.me/523313594278" target="_blank" rel="noopener">+52 33 1359 4278</a></li>
+          <li><span data-i18n="rooms_book_phone_label">Phone</span>: <a href="tel:+523877635023">+52 387 763 5023</a></li>
+          <li><span data-i18n="rooms_book_email_label">Email</span>: <a href="mailto:recepcionqsc@quintasancarlos.com">recepcionqsc@quintasancarlos.com</a></li>
+          <li data-i18n="rooms_book_hours"></li>
+        </ul>
+        <p class="rooms-book__small" data-i18n-html="rooms_book_p2"></p>
+        <p class="rooms-book__small" data-i18n-html="rooms_book_p3"></p>
+      </section>
+
+      <!-- Divider: the venue above, other places to stay below -->
+      <div class="rooms-sep">
+        <div class="divider divider--lg">
+          <svg viewBox="0 0 260 32" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="0.7" stroke-linecap="round">
+            <line x1="0" y1="16" x2="104" y2="16"/>
+            <line x1="156" y1="16" x2="260" y2="16"/>
+            <path d="M130 6 L130 26"/>
+            <path d="M130 11 C 125 10 120 12 118 16"/>
+            <path d="M130 11 C 135 10 140 12 142 16"/>
+            <path d="M130 18 C 125 17 120 19 118 23" opacity="0.6"/>
+            <path d="M130 18 C 135 17 140 19 142 23" opacity="0.6"/>
+          </svg>
+        </div>
+        <p class="page__label" data-i18n="rooms_other_label">Other places to stay</p>
+      </div>
+
+      <aside class="rooms-ride" id="getting-back" role="note">
+        <span class="rooms-ride__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5"/><path d="M12 17.2v.3"/></svg>
+        </span>
+        <div class="rooms-ride__text">
+          <h3 data-i18n="rooms_ride_title">Staying outside the venue? Plan your ride back</h3>
+          <p data-i18n-html="rooms_ride_p1"></p>
+        </div>
+      </aside>
+
+      <section class="rooms-fam" id="family-picks">
+        <h2 data-i18n="rooms_fam_title">Recommended by Monse and her family</h2>
+        <p data-i18n-html="rooms_fam_p1"></p>
+        <div class="fam-table__wrap">
+          <table class="fam-table">
+            <thead>
+              <tr>
+                <th data-i18n="rooms_fam_th_place">Place</th>
+                <th data-i18n="rooms_fam_th_guests">Guests</th>
+                <th data-i18n="rooms_fam_th_price">Price range</th>
+                <th data-i18n="rooms_fam_th_dist">Distance by car</th>
+                <th data-i18n="rooms_fam_th_time">Drive time</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr class="fam-table__group"><th colspan="5" data-i18n="rooms_fam_g_near"></th></tr>
+            <tr>
+              <td data-label-key="rooms_fam_th_place"><div class="fam-place"><a class="fam-place__thumb" href="https://maps.app.goo.gl/Xa2Hvipcbe8o2bxU9" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLe8pn7o9Tf4OMK0mBndWKoNKWErwStu5W8LT-FgS_68AxYjQPl5AXvIkYY016uFNBbSXEL1tv072r-mkB02VRmchwfirMeAM__s9zE6fvUBC6wBIosRVnauxvXPDsqHwxFUcDL0=w480-h360-k-no" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></a><div class="fam-place__text"><a class="fam-table__name" href="https://maps.app.goo.gl/Xa2Hvipcbe8o2bxU9" target="_blank" rel="noopener">Real San Pedro Lake Home</a><small>San Pedro Tesistán · ★4.9 · <span data-i18n="rooms_fam_hotel">small hotel</span></small><a class="fam-table__link" href="https://maps.app.goo.gl/Xa2Hvipcbe8o2bxU9" target="_blank" rel="noopener" data-i18n="rooms_fam_maps"></a> <a class="fam-table__link fam-table__link--second" href="https://www.booking.com/hotel/mx/real-san-pedro-boutique.html?checkin=2027-04-09&amp;checkout=2027-04-11&amp;group_adults=2" target="_blank" rel="noopener" data-i18n="rooms_fam_bookingcom">View on Booking.com</a></div></div></td>
+              <td data-label-key="rooms_fam_th_guests">2</td>
+              <td data-label-key="rooms_fam_th_price"><strong>≈ 3,000 MXN</strong> <span data-i18n="rooms_per_night">per night</span><small>≈ 144 € · 6,050 MXN <span data-i18n="rooms_fam_2n">for the 2 nights</span></small></td>
+              <td data-label-key="rooms_fam_th_dist">100 m</td>
+              <td data-label-key="rooms_fam_th_time"><span data-i18n="rooms_fam_walk">2 min on foot</span></td>
+            </tr>
+            <tr class="fam-table__group"><th colspan="5" data-i18n="rooms_fam_g2"></th></tr>
+            <tr>
+              <td data-label-key="rooms_fam_th_place"><div class="fam-place"><a class="fam-place__thumb" href="https://www.airbnb.com/rooms/1720301479906401071?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1720301479906401071/original/a00ed36e-eebb-4a3a-917a-87c2685051de.jpeg?im_w=480" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></a><div class="fam-place__text"><a class="fam-table__name" href="https://www.airbnb.com/rooms/1720301479906401071?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener">ViLLaLuZ · Lakefront House</a><small>Chantepec · ★5.0 · 1 bedroom</small><a class="fam-table__link" href="https://www.airbnb.com/rooms/1720301479906401071?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener" data-i18n="rooms_fam_airbnb"></a></div></div></td>
+              <td data-label-key="rooms_fam_th_guests">2</td>
+              <td data-label-key="rooms_fam_th_price"><strong>≈ 2,550 MXN</strong> <span data-i18n="rooms_per_night">per night</span><small>≈ 122 € · 5,113 MXN <span data-i18n="rooms_fam_2n">for the 2 nights</span></small></td>
+              <td data-label-key="rooms_fam_th_dist">12 km</td>
+              <td data-label-key="rooms_fam_th_time">≈ 15 min</td>
+            </tr>
+            <tr>
+              <td data-label-key="rooms_fam_th_place"><div class="fam-place"><a class="fam-place__thumb" href="https://www.airbnb.com/rooms/1632772495905883301?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1632772495905883301/original/257476bb-bf36-4c77-81e5-28f875bb98a3.jpeg?im_w=480" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></a><div class="fam-place__text"><a class="fam-table__name" href="https://www.airbnb.com/rooms/1632772495905883301?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener">Chante Roof Relax, private hot tub</a><small>Chantepec · ★4.75 · 1 bedroom</small><a class="fam-table__link" href="https://www.airbnb.com/rooms/1632772495905883301?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener" data-i18n="rooms_fam_airbnb"></a></div></div></td>
+              <td data-label-key="rooms_fam_th_guests">2</td>
+              <td data-label-key="rooms_fam_th_price"><strong>≈ 2,200 MXN</strong> <span data-i18n="rooms_per_night">per night</span><small>≈ 105 € · 4,392 MXN <span data-i18n="rooms_fam_2n">for the 2 nights</span></small></td>
+              <td data-label-key="rooms_fam_th_dist">13 km</td>
+              <td data-label-key="rooms_fam_th_time">≈ 15 min</td>
+            </tr>
+            <tr class="fam-table__group"><th colspan="5" data-i18n="rooms_fam_g4"></th></tr>
+            <tr>
+              <td data-label-key="rooms_fam_th_place"><div class="fam-place"><a class="fam-place__thumb" href="https://www.airbnb.com/rooms/1242168180188579469?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><img src="https://a0.muscache.com/im/pictures/miso/Hosting-1242168180188579469/original/2701971a-8420-4628-b19f-874130e6fc75.jpeg?im_w=480" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></a><div class="fam-place__text"><a class="fam-table__name" href="https://www.airbnb.com/rooms/1242168180188579469?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener">Loft in La Laguna</a><small>Jocotepec · ★5.0 · 1 bedroom, 3 beds</small><a class="fam-table__link" href="https://www.airbnb.com/rooms/1242168180188579469?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener" data-i18n="rooms_fam_airbnb"></a></div></div></td>
+              <td data-label-key="rooms_fam_th_guests">5</td>
+              <td data-label-key="rooms_fam_th_price"><strong>≈ 2,150 MXN</strong> <span data-i18n="rooms_per_night">per night</span><small>≈ 102 € · 4,297 MXN <span data-i18n="rooms_fam_2n">for the 2 nights</span></small></td>
+              <td data-label-key="rooms_fam_th_dist">9 km</td>
+              <td data-label-key="rooms_fam_th_time">≈ 10 min</td>
+            </tr>
+            <tr>
+              <td data-label-key="rooms_fam_th_place"><div class="fam-place"><a class="fam-place__thumb" href="https://www.airbnb.com/rooms/1000881659450053719?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><img src="https://a0.muscache.com/im/pictures/miso/Hosting-1000881659450053719/original/58e2c44d-db30-4af2-a319-44579fc32c40.jpeg?im_w=480" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></a><div class="fam-place__text"><a class="fam-table__name" href="https://www.airbnb.com/rooms/1000881659450053719?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener">Apartment overlooking the lagoon</a><small>Jocotepec · ★4.98 · 2 bedrooms, 3 beds</small><a class="fam-table__link" href="https://www.airbnb.com/rooms/1000881659450053719?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener" data-i18n="rooms_fam_airbnb"></a></div></div></td>
+              <td data-label-key="rooms_fam_th_guests">4</td>
+              <td data-label-key="rooms_fam_th_price"><strong>≈ 2,700 MXN</strong> <span data-i18n="rooms_per_night">per night</span><small>≈ 128 € · 5,373 MXN <span data-i18n="rooms_fam_2n">for the 2 nights</span></small></td>
+              <td data-label-key="rooms_fam_th_dist">11 km</td>
+              <td data-label-key="rooms_fam_th_time">≈ 12 min</td>
+            </tr>
+            <tr>
+              <td data-label-key="rooms_fam_th_place"><div class="fam-place"><a class="fam-place__thumb" href="https://www.airbnb.com/rooms/1673623724462327557?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1673623724462327557/original/c12a22ad-0c68-473b-877d-205712979275.jpeg?im_w=480" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></a><div class="fam-place__text"><a class="fam-table__name" href="https://www.airbnb.com/rooms/1673623724462327557?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener">House with private roof and lake view</a><small>Jocotepec · ★5.0 · 3 bedrooms, 5 beds</small><a class="fam-table__link" href="https://www.airbnb.com/rooms/1673623724462327557?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener" data-i18n="rooms_fam_airbnb"></a></div></div></td>
+              <td data-label-key="rooms_fam_th_guests">6</td>
+              <td data-label-key="rooms_fam_th_price"><strong>≈ 2,200 MXN</strong> <span data-i18n="rooms_per_night">per night</span><small>≈ 104 € · 4,354 MXN <span data-i18n="rooms_fam_2n">for the 2 nights</span></small></td>
+              <td data-label-key="rooms_fam_th_dist">11 km</td>
+              <td data-label-key="rooms_fam_th_time">≈ 13 min</td>
+            </tr>
+            <tr class="fam-table__group"><th colspan="5" data-i18n="rooms_fam_gb"></th></tr>
+            <tr>
+              <td data-label-key="rooms_fam_th_place"><div class="fam-place"><a class="fam-place__thumb" href="https://www.airbnb.com/rooms/1242162941227307439?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTI0MjE2Mjk0MTIyNzMwNzQzOQ%3D%3D/original/78c94cb5-64f1-4983-86f5-ee7c7fcb989f.jpeg?im_w=480" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></a><div class="fam-place__text"><a class="fam-table__name" href="https://www.airbnb.com/rooms/1242162941227307439?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener">El Campo</a><small>Jocotepec · ★5.0 · 2 bedrooms, 4 beds</small><a class="fam-table__link" href="https://www.airbnb.com/rooms/1242162941227307439?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener" data-i18n="rooms_fam_airbnb"></a></div></div></td>
+              <td data-label-key="rooms_fam_th_guests">8</td>
+              <td data-label-key="rooms_fam_th_price"><strong>≈ 2,600 MXN</strong> <span data-i18n="rooms_per_night">per night</span><small>≈ 124 € · 5,203 MXN <span data-i18n="rooms_fam_2n">for the 2 nights</span></small></td>
+              <td data-label-key="rooms_fam_th_dist">9 km</td>
+              <td data-label-key="rooms_fam_th_time">≈ 10 min</td>
+            </tr>
+            <tr>
+              <td data-label-key="rooms_fam_th_place"><div class="fam-place"><a class="fam-place__thumb" href="https://www.airbnb.com/rooms/1242159511848994277?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTI0MjE1OTUxMTg0ODk5NDI3Nw%3D%3D/original/87aba250-c479-4770-a70d-440d08d01ebf.jpeg?im_w=480" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></a><div class="fam-place__text"><a class="fam-table__name" href="https://www.airbnb.com/rooms/1242159511848994277?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener">El Pueblo, apartment for 10</a><small>Jocotepec · ★4.94 · 3 bedrooms, 5 beds</small><a class="fam-table__link" href="https://www.airbnb.com/rooms/1242159511848994277?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener" data-i18n="rooms_fam_airbnb"></a></div></div></td>
+              <td data-label-key="rooms_fam_th_guests">10</td>
+              <td data-label-key="rooms_fam_th_price"><strong>≈ 3,700 MXN</strong> <span data-i18n="rooms_per_night">per night</span><small>≈ 175 € · 7,363 MXN <span data-i18n="rooms_fam_2n">for the 2 nights</span></small></td>
+              <td data-label-key="rooms_fam_th_dist">9 km</td>
+              <td data-label-key="rooms_fam_th_time">≈ 10 min</td>
+            </tr>
+            <tr>
+              <td data-label-key="rooms_fam_th_place"><div class="fam-place"><a class="fam-place__thumb" href="https://www.airbnb.com/rooms/850935261891369147?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><img src="https://a0.muscache.com/im/pictures/miso/Hosting-850935261891369147/original/de1a8056-de74-4cc3-a2eb-5254a49773f9.jpeg?im_w=480" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></a><div class="fam-place__text"><a class="fam-table__name" href="https://www.airbnb.com/rooms/850935261891369147?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener">Casa San Pedro cabins</a><small>San Pedro Tesistán · ★5.0 · 3 bedrooms, 5 beds</small><a class="fam-table__link" href="https://www.airbnb.com/rooms/850935261891369147?adults=2&check_in=2027-04-09&check_out=2027-04-11" target="_blank" rel="noopener" data-i18n="rooms_fam_airbnb"></a></div></div></td>
+              <td data-label-key="rooms_fam_th_guests">12</td>
+              <td data-label-key="rooms_fam_th_price"><strong>≈ 12,050 MXN</strong> <span data-i18n="rooms_per_night">per night</span><small>≈ 573 € · 24,087 MXN <span data-i18n="rooms_fam_2n">for the 2 nights</span></small></td>
+              <td data-label-key="rooms_fam_th_dist">400 m</td>
+              <td data-label-key="rooms_fam_th_time">≈ 2 min</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="rooms-fam__small" data-i18n="rooms_fam_note"></p>
+      </section>
+
+      <section class="rooms-nearby" id="nearby">
+        <h2 data-i18n="rooms_near_title">Still looking?</h2>
+        <p data-i18n-html="rooms_near_p1"></p>
+        <div class="rooms-nearby__map">
+          <iframe src="https://maps.google.com/maps?q=hotels%20Jocotepec%20Jalisco%20Mexico&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Hotels in Jocotepec, Jalisco, Mexico"></iframe>
+        </div>
+        <p class="rooms-nearby__links">
+          <a data-i18n="rooms_near_maps" href="https://www.google.com/maps/search/?api=1&query=hotels+in+Jocotepec%2C+Jalisco%2C+Mexico" target="_blank" rel="noopener">See hotels on Google Maps</a>
+          <span>·</span>
+          <a data-i18n="rooms_near_booking" href="https://www.booking.com/searchresults.html?ss=Jocotepec%2C+Jalisco&checkin=2027-04-09&checkout=2027-04-11" target="_blank" rel="noopener">Browse hotels on Booking.com</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <p class="footer__names">Monse <em>&</em> Mikel</p>
+        <p class="footer__tag" data-i18n="footer_tag">Saturday, April 10, 2027 - Quinta San Carlos, Mexico.</p>
+      </div>
+      <div class="footer__col">
+        <h4 data-i18n="footer_links">Explore</h4>
+        <ul class="footer__links">
+          <li><a data-i18n='nav_home' href='/'>Home</a></li>
+          <li><a data-i18n='nav_flights' href='/vuelos'>Flights</a></li>
+          <li><a data-i18n='nav_info' href='/informacion'>Information</a></li>
+          <li><a data-i18n='nav_stay' href='/habitaciones'>Accommodation</a></li>
+          <li><a data-i18n='nav_rsvp' href='/rsvp'>RSVP</a></li>
+          <li><a data-i18n='nav_recos' href='/recomendaciones'>Recommendations</a></li>
+          <li><a data-i18n='nav_gifts' href='/lista-de-regalos'>Gifts</a></li>
+        </ul>
+      </div>
+      <div class="footer__col footer__contact">
+        <h4 data-i18n="footer_contact">Contact</h4>
+        <p data-i18n="footer_email_label">Write us at</p>
+        <p class="footer__person">Mikel</p>
+        <p><a href="mailto:hello@mikelmangold.com">hello@mikelmangold.com</a></p>
+        <p><a href="https://wa.me/4915780586586">+49 157 80586586</a> <span class="footer__hint" data-i18n="footer_whatsapp">(WhatsApp preferred)</span></p>
+        <p class="footer__person">Monse</p>
+        <p><a href="mailto:monserratcardegalindo@gmail.com">monserratcardegalindo@gmail.com</a></p>
+        <p><a href="https://wa.me/491605955115">+49 160 5955115</a></p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span data-i18n="footer_copy">© 2027 Monse & Mikel</span>
+      <span>10 · 04 · 2027</span>
+    </div>
+  </footer>
+
+  <script>
+    // Photo sliders: arrows scroll one photo, the counter follows the scroll.
+    document.querySelectorAll('.room__gallery').forEach(function (g) {
+      var track = g.querySelector('.room__track');
+      var idx = g.querySelector('.room__idx');
+      var go = function (d) { track.scrollBy({ left: d * track.clientWidth, behavior: 'smooth' }); };
+      var prev = g.querySelector('.room__nav--prev'), next = g.querySelector('.room__nav--next');
+      if (prev) prev.addEventListener('click', function () { go(-1); });
+      if (next) next.addEventListener('click', function () { go(1); });
+      if (idx) track.addEventListener('scroll', function () {
+        idx.textContent = Math.round(track.scrollLeft / track.clientWidth) + 1;
+      });
+    });
+  </script>
+  <script src="translations.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Mobile table: each cell shows its column name, in the current language.
+    function famLabels() {
+      var lang = document.documentElement.lang || 'en';
+      document.querySelectorAll('[data-label-key]').forEach(function (td) {
+        var t = (window.translations || translations)[lang] || translations.en;
+        td.setAttribute('data-label', t[td.getAttribute('data-label-key')] || '');
+      });
+    }
+    famLabels();
+    document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(famLabels, 0); }); });
+  </script>
+</body>
+</html>

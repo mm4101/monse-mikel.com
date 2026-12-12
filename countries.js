@@ -59,28 +59,31 @@
   }
 
   // Baked-in defaults - shown straight from the deployed code, no setup needed.
-  // Source: Notion "Guests list database", Confirmed Mexico = Yes.
-  // headline total = every confirmed guest counted once (136). Guests with
-  // several countries count in each, and 8 guests have no country set yet,
-  // so the rows sum to 133.
+  // headline total is set by hand (guests counted once; 6 multi-nationals are
+  // counted in each of their countries, so the rows sum to 149 while total = 142).
   const DEFAULTS = {
-    total: 136,
-    asOf: '2026-11-22',
+    total: 142,
+    asOf: '2026-12-12',
     countries: [
-      { code: 'mx', name: 'Mexico', count: 80 },
-      { code: 'fr', name: 'France', count: 14 },
-      { code: 'us', name: 'United States', count: 9 },
-      { code: 'de', name: 'Germany', count: 9 },
-      { code: 'pl', name: 'Poland', count: 6 },
+      { code: 'mx', name: 'Mexico', count: 85 },
+      { code: 'fr', name: 'France', count: 15 },
+      { code: 'de', name: 'Germany', count: 10 },
+      { code: 'us', name: 'United States', count: 10 },
+      { code: 'in', name: 'India', count: 4 },
+      { code: 'pl', name: 'Poland', count: 3 },
+      { code: 'co', name: 'Colombia', count: 3 },
+      { code: 'it', name: 'Italy', count: 3 },
       { code: 'tw', name: 'Taiwan', count: 3 },
-      { code: 'co', name: 'Colombia', count: 2 },
       { code: 'hu', name: 'Hungary', count: 2 },
-      { code: 'in', name: 'India', count: 2 },
-      { code: 'it', name: 'Italy', count: 2 },
+      { code: 'za', name: 'South Africa', count: 2 },
+      { code: 'es', name: 'Spain', count: 2 },
       { code: 'be', name: 'Belgium', count: 1 },
+      { code: 'br', name: 'Brazil', count: 1 },
+      { code: 'ec', name: 'Ecuador', count: 1 },
       { code: 'ma', name: 'Morocco', count: 1 },
-      { code: 'es', name: 'Spain', count: 1 },
+      { code: 'sa', name: 'Saudi Arabia', count: 1 },
       { code: 'tr', name: 'Turkey', count: 1 },
+      { code: 'gb', name: 'United Kingdom', count: 1 },
     ],
   };
 
