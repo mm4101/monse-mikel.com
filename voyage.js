@@ -167,9 +167,9 @@ const STOPS = [
         note: '4 100 MXN par nuit · environ 586 € les 3 nuits. 1 lit King, pour 2 personnes. Seulement 2 suites.', imgs: pics2('master', 3) },
     ],
     booking: {
-      label: "Réserver par WhatsApp avec l'hôtel",
-      url: 'https://wa.me/523313594278',
-      note: "Pas de réservation en ligne : par téléphone ou WhatsApp avec la réception, code EV-00641. On peut aussi le faire pour vous après le vote.",
+      label: "Réserver avec notre formulaire",
+      url: 'https://forms.gle/YGg8eBzdKP7WmDRCA',
+      note: "Merci de ne pas contacter l'hôtel directement : remplissez le formulaire et nous réservons pour vous. On peut aussi le faire pour vous après le vote.",
     },
     instagram: [
       { label: '#lagodechapala', url: insta('lagodechapala') },
