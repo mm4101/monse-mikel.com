@@ -1326,3 +1326,33 @@ html { scroll-behavior: smooth; }
   .rooms-banner__cta { justify-content: center; }
 }
 .rooms-ride p + p { margin-top: 10px; }
+
+/* ====== DRESS CODE (information page) ====== */
+.info-dress { max-width: 760px; margin: 72px auto 0; padding: 0 24px; text-align: center; scroll-margin-top: 90px; }
+.info-dress__title { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 5vw, 48px); color: var(--wood); margin-bottom: 16px; }
+.info-dress__text { color: var(--forest-soft); font-size: 15px; line-height: 1.7; margin-bottom: 28px; }
+.info-dress__text strong { color: var(--forest); font-weight: 500; }
+.info-dress__visual { display: flex; align-items: center; justify-content: center; gap: 36px; flex-wrap: wrap; }
+.info-dress__fig { margin: 0; }
+.info-dress__fig img { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: 6px; border: 1px solid rgba(150, 120, 78, 0.18); }
+.info-dress__fig figcaption, .info-dress__acc { font-size: 13px; color: var(--forest-soft); margin-top: 10px; text-align: center; }
+.info-dress__accents { text-align: center; }
+.info-dress__swatch { width: 62px; height: 62px; border-radius: 50%; display: inline-block; vertical-align: middle; }
+.info-dress__swatch--gold { background: linear-gradient(135deg, #f4e2a8 0%, #d8b45e 38%, #a9822c 70%, #856421 100%); box-shadow: inset 0 3px 8px rgba(255,255,255,.45), inset 0 -3px 8px rgba(0,0,0,.25); }
+.info-dress__swatch--black { background: radial-gradient(circle at 35% 30%, #4a4a4a, #131313 70%); margin-left: -14px; box-shadow: inset 0 2px 6px rgba(255,255,255,.15); }
+.info-dress__acc span { opacity: .7; }
+.info-dress__vibe { margin: 40px auto 0; max-width: 520px; }
+.info-dress__vibe img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(150, 120, 78, 0.18); }
+.info-dress__vibe figcaption { font-size: 13px; color: var(--forest-soft); margin-top: 10px; text-align: center; }
+.info-dress__women { margin: 48px auto 0; max-width: 420px; }
+.info-dress__sub { font-family: var(--serif); font-weight: 400; font-size: 28px; color: var(--wood); margin-bottom: 10px; }
+.info-dress__women .info-dress__text { margin-bottom: 20px; }
+.info-dress__women img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(150, 120, 78, 0.18); }
+.info-dress__women figcaption { font-size: 13px; color: var(--forest-soft); margin-top: 10px; text-align: center; }
+.info-dress__men { max-width: 560px; }
+.info-dress__more { margin-top: 16px; }
+.info-dress { max-width: 1000px; }
+.info-dress > .info-dress__text { max-width: 700px; margin-left: auto; margin-right: auto; }
+.info-dress__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; margin-top: 56px; }
+.info-dress__cols .info-dress__women { margin: 0; max-width: none; }
+@media (max-width: 800px) { .info-dress__cols { grid-template-columns: 1fr; gap: 48px; } .info-dress__cols .info-dress__women { max-width: 520px; margin: 0 auto; } }
