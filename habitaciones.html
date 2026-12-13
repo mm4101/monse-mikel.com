@@ -68,7 +68,7 @@
 
     <!-- Big call to action: confirm by December 31, straight to the form -->
     <div class="confirm-cta__wrap">
-      <a class="confirm-cta" href="https://forms.gle/YGg8eBzdKP7WmDRCA" target="_blank" rel="noopener">
+      <a class="confirm-cta" href="https://forms.gle/YGg8eBzdKP7WmDRCA" data-form-link target="_blank" rel="noopener">
         <span class="confirm-cta__text">
           <span class="confirm-cta__badge" data-i18n="confirm_badge">Action needed</span>
           <span class="confirm-cta__title" data-i18n="confirm_title">Confirm your accommodation by December 31st</span>
@@ -209,7 +209,7 @@
           <li data-i18n-html="rooms_book_s3"></li>
         </ol>
         <div class="rooms-book__actions">
-          <a class="btn" href="https://forms.gle/YGg8eBzdKP7WmDRCA" target="_blank" rel="noopener" data-i18n="rooms_book_form">Fill in the form</a>
+          <a class="btn" href="https://forms.gle/YGg8eBzdKP7WmDRCA" data-form-link target="_blank" rel="noopener" data-i18n="rooms_book_form">Fill in the form</a>
         </div>
         <p class="rooms-book__deadline" data-i18n-html="rooms_book_deadline"></p>
         <p class="rooms-book__small" data-i18n-html="rooms_book_p2"></p>
@@ -237,13 +237,14 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5"/><path d="M12 17.2v.3"/></svg>
         </span>
         <div class="rooms-ride__text">
-          <h3 data-i18n="rooms_ride_title">Staying outside the venue? Plan your ride back</h3>
+          <h3 data-i18n="rooms_ride_title">Staying outside the venue?</h3>
           <p data-i18n-html="rooms_ride_p1"></p>
+          <p data-i18n-html="rooms_ride_p2"></p>
         </div>
       </aside>
 
       <section class="rooms-fam" id="family-picks">
-        <h2 data-i18n="rooms_fam_title">Recommended by Monse and her family</h2>
+        <h2 data-i18n="rooms_fam_title">Places we found nearby</h2>
         <p data-i18n-html="rooms_fam_p1"></p>
         <div class="fam-table__wrap">
           <table class="fam-table">
@@ -407,6 +408,15 @@
       });
     }
     famLabels();
+    // Reservation form: French speakers get the French form, everyone else the English one.
+    var FORMS = { fr: 'https://docs.google.com/forms/d/e/1FAIpQLSdTiIxOzWf0z29W_72ICVVkPD7J_5gQJ43VbzkDw36xYcMsDA/viewform' };
+    var FORM_DEFAULT = 'https://forms.gle/YGg8eBzdKP7WmDRCA';
+    function formLinks() {
+      var lang = document.documentElement.lang || 'en';
+      document.querySelectorAll('[data-form-link]').forEach(function (a) { a.href = FORMS[lang] || FORM_DEFAULT; });
+    }
+    formLinks();
+    document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(formLinks, 0); }); });
     document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(famLabels, 0); }); });
   </script>
 </body>

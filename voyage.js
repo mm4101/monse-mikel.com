@@ -168,7 +168,7 @@ const STOPS = [
     ],
     booking: {
       label: "Réserver avec notre formulaire",
-      url: 'https://forms.gle/YGg8eBzdKP7WmDRCA',
+      url: 'https://docs.google.com/forms/d/e/1FAIpQLSdTiIxOzWf0z29W_72ICVVkPD7J_5gQJ43VbzkDw36xYcMsDA/viewform',
       note: "Merci de ne pas contacter l'hôtel directement : remplissez le formulaire et nous réservons pour vous. On peut aussi le faire pour vous après le vote.",
     },
     instagram: [
