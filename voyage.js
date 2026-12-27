@@ -8,6 +8,7 @@
 //    dayTrip  - true = one-day excursion inside another stop (own day in the calendar)
 //    video    - a YouTube link or video id                ('' = placeholder, null = nothing)
 //    clip     - our own video file: { src, poster, label }, shown under the YouTube video
+//    flight   - the suggested flight to get there: { from, fromCode, dep, to, toCode, arr, date, airline, number, price, note, url }
 //    routeMap - a map picture under the photos: { src, label }
 //    hotels   - the Booking.com listings to vote on:
 //               { id, name, area, img, price, rating, url, note }
@@ -135,7 +136,14 @@ const STOPS = [
     label: 'Étape 02 · Lac de Chapala',
     title: 'Le mariage',
     icon: 'rings',
-    text: "Vol du soir de Cancún à Guadalajara, puis direction la Quinta San Carlos, au bord du lac. Soirée d'accueil le vendredi 9 avril, le grand jour le samedi 10 avril.",
+    text: "Vol de Cancún à Guadalajara dans l'après-midi, puis direction la Quinta San Carlos, au bord du lac. Soirée d'accueil le vendredi 9 avril, le grand jour le samedi 10 avril.",
+    // Direct flight we suggest. Price read on Google Flights on Dec 27, 2026: one adult, one way, no bags.
+    flight: {
+      from: 'Cancún', fromCode: 'CUN', dep: '15:40', to: 'Guadalajara', toCode: 'GDL', arr: '17:40',
+      date: 'Jeudi 8 avril', airline: 'Viva', number: 'VB4888', price: '75 €',
+      note: 'Prix par adulte, aller simple, sans bagage cabine ni valise, relevé le 27 décembre 2026. Il peut changer.',
+      url: 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA0LTA4agcIARIDQ1VOcgcIARIDR0RMQAFIAXABggELCP___________wGYAQI&hl=fr&curr=EUR',
+    },
     photos: [], // hotel and room pictures are on the home and Accommodation pages
     where: {
       map: { q: 'Quinta San Carlos, San Pedro Tesistán, Jalisco, Mexico', z: 12 },
@@ -252,7 +260,14 @@ const STOPS = [
     label: 'Étape 04 · Quintana Roo',
     title: 'Retour aux Caraïbes',
     icon: 'sun',
-    text: "Vol retour vers Cancún et une dernière semaine au bord de la mer, avant de rentrer le mercredi 21 avril. Encore ouvert : toutes les idées sont les bienvenues.",
+    text: "Vol vers Mérida, puis une dernière semaine entre le Yucatán et la mer, avant de rentrer le mercredi 21 avril. Encore ouvert : toutes les idées sont les bienvenues.",
+    // Direct flight we suggest. Price read on Google Flights on Dec 27, 2026: one adult, one way, no bags.
+    flight: {
+      from: 'Guadalajara', fromCode: 'GDL', dep: '14:18', to: 'Mérida', toCode: 'MID', arr: '16:37',
+      date: 'Jeudi 15 avril', airline: 'Viva', number: 'VB7180', price: '48 €',
+      note: 'Prix par adulte, aller simple, sans bagage cabine ni valise, relevé le 27 décembre 2026. Il peut changer.',
+      url: 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA0LTE1agcIARIDR0RMcgcIARIDTUlEQAFIAXABggELCP___________wGYAQI&hl=fr&curr=EUR',
+    },
     // Mikel's own photos, 2018
     photos: [
       { src: 'images/caraibes/plage-palapas.jpg', label: 'Plage et palapas' },
@@ -539,6 +554,20 @@ function bookingRow(s) {
   return '<div class="fam-bookrow' + (s.bookingOnTop ? ' fam-bookrow--top' : '') + '"><div class="fam-bookrow__btns">' + booking + rooms + '</div><p class="fam-book__note">' + esc(s.booking.note || '') + '</p></div>';
 }
 
+// Suggested flight, shown under the intro text
+function flightCard(f) {
+  if (!f) return '';
+  const end = (time, city, code) => '<div class="fam-flight__end"><span class="fam-flight__time">' + esc(time) + '</span><span class="fam-flight__city">' + esc(city) + ' <i>' + esc(code) + '</i></span></div>';
+  return '<section class="fam-flight">' +
+    '<div class="fam-flight__main"><p class="fam-mini">Vol proposé · ' + esc(f.date) + '</p>' +
+      '<div class="fam-flight__route">' + end(f.dep, f.from, f.fromCode) + '<span class="fam-flight__line">Direct</span>' + end(f.arr, f.to, f.toCode) + '</div>' +
+    '</div>' +
+    '<div class="fam-flight__side"><p class="fam-flight__price">' + esc(f.price) + ' <span>par adulte</span></p><p class="fam-flight__no">' + esc(f.airline) + ' · ' + esc(f.number) + '</p>' +
+      '<a class="fam-hotel__link" href="' + esc(f.url) + '" target="_blank" rel="noopener">Voir sur Google Flights →</a></div>' +
+    '<p class="fam-book__note">' + esc(f.note) + '</p>' +
+  '</section>';
+}
+
 function stopHtml(s, i) {
   const photos = s.photos.map((p, n) => {
     const cls = 'fam-photo fam-photo--' + (n + 1);
@@ -584,6 +613,7 @@ function stopHtml(s, i) {
       '<h2 class="fam-stop__title">' + esc(s.title) + '</h2>' +
       '<p class="fam-stop__dates">' + esc(s.dates) + '</p>' +
       '<p class="fam-stop__text">' + esc(s.text) + '</p>' +
+      flightCard(s.flight) +
       (photos ? '<div class="fam-photos' + (s.photos.length === 3 ? ' fam-photos--three' : s.photos.length === 5 ? ' fam-photos--five' : s.photos.length === 6 ? ' fam-photos--six' : '') + '">' + photos + '</div>' : '') +
       // Illustrated map under the photos; a click opens it full size
       (s.routeMap ? '<figure class="fam-route"><a href="' + esc(s.routeMap.src) + '" target="_blank" rel="noopener"><img src="' + esc(s.routeMap.src) + '" alt="' + esc(s.routeMap.label) + '" width="1100" height="880" loading="lazy" /></a><figcaption class="fam-book__note">' + esc(s.routeMap.label) + '</figcaption></figure>' : '') +
