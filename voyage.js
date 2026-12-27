@@ -5,11 +5,16 @@
 //  EVERYTHING YOU EDIT LIVES IN THE "STOPS" LIST BELOW:
 //    photos   - { src: 'images/xyz.jpg', label: '...' }   (no src = grey placeholder)
 //    where    - "Où est-ce ?" block: { map: { q, z }, aerial: { src, caption, credit }, note }
-//    video    - a YouTube link or video id                ('' = placeholder)
+//    dayTrip  - true = one-day excursion inside another stop (own day in the calendar)
+//    video    - a YouTube link or video id                ('' = placeholder, null = nothing)
+//    clip     - our own video file: { src, poster, label }, shown under the YouTube video
+//    routeMap - a map picture under the photos: { src, label }
 //    hotels   - the Booking.com listings to vote on:
 //               { id, name, area, img, price, rating, url, note }
 //               (once filled, the hotel vote replaces any poll marked untilHotels)
-//    booking  - { label, url, note }
+//    hotelMode - 'pm' (plus/minus, default), 'pick' (choose one), 'yesno' (one proposal)
+//    booking  - { label, url, note }   (bookingOnTop: true = shown above the hotel cards)
+//    roomsPage - { label, url }  second button next to the booking one
 //    instagram / links - the "pour se faire une idée" bullet points
 //               Each person gives a plus or a minus per place; a live graph
 //               shows the pluses, the minuses and the total score.
@@ -29,7 +34,6 @@ const hotels = (place, from, to) =>
   'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(place) + '&checkin=' + from + '&checkout=' + to;
 
 const bk = slug => 'https://www.booking.com/hotel/mx/' + slug + '.fr.html?checkin=2027-04-05&checkout=2027-04-08&group_adults=10&no_rooms=6&group_children=2&age=1&age=4';
-const pics2 = (id, n) => Array.from({ length: n }, (_, i) => 'images/rooms/' + id + '-' + (i + 1) + '.jpg');
 const pics = (id, n = 6) => Array.from({ length: n }, (_, i) => 'images/hotels/' + id + '-' + (i + 1) + '.jpg');
 
 const STOPS = [
@@ -44,10 +48,10 @@ const STOPS = [
     icon: 'palm',
     text: "On atterrit à Cancún et on commence en douceur : plage, jungle et ruines mayas. Deux journées complètes pour les excursions : mardi 6 avril et mercredi 7 avril.",
     photos: [
-      { src: 'images/cancun-chichen.jpg', label: 'Chichén Itzá' },
-      { label: 'Plage' },
-      { label: 'Cénote' },
-      { label: 'Xcaret' },
+      // No pictures for now, so no gallery is shown. Add a src and uncomment:
+      // { label: 'Plage' },
+      // { label: 'Cénote' },
+      // { label: 'Xcaret' },
     ],
     where: {
       map: { q: 'Playa del Carmen, Quintana Roo, Mexico', z: 9 },
@@ -58,7 +62,6 @@ const STOPS = [
     videoLabel: 'Xcaret, le parc en vidéo',
     hotelDates: 'Lundi 5 avril - jeudi 8 avril · 3 nuits',
     hotelNote: 'Prix pour deux = une chambre pour 2 personnes, les 3 nuits, taxes comprises, relevé sur Booking.com le 29 novembre. Prix du groupe = proposition de Booking pour 10 adultes et 2 enfants. Pour Corasol, le prix pour deux est le total divisé par 5 couples. Les prix peuvent changer.',
-    hotelSlots: 1, // empty "to add" cards shown after the list
     // Residences (apartments) from Booking.com. Photos: save one per place as
     // images/hotels/<id>.jpg (Booking.com does not allow linking its photos directly).
     // Sorted by price for two people (one room, 3 nights), read on Booking.com on Nov 29, 2026.
@@ -133,43 +136,24 @@ const STOPS = [
     title: 'Le mariage',
     icon: 'rings',
     text: "Vol du soir de Cancún à Guadalajara, puis direction la Quinta San Carlos, au bord du lac. Soirée d'accueil le vendredi 9 avril, le grand jour le samedi 10 avril.",
-    photos: [
-      { src: 'images/venue-1.jpg', label: 'Quinta San Carlos' },
-      { src: 'images/venue-2.jpg', label: 'Quinta San Carlos' },
-      { src: 'images/venue-3.jpg', label: 'Quinta San Carlos' },
-      { src: 'images/venue-4.jpg', label: 'Quinta San Carlos' },
-    ],
+    photos: [], // hotel and room pictures are on the home and Accommodation pages
     where: {
       map: { q: 'Quinta San Carlos, San Pedro Tesistán, Jalisco, Mexico', z: 12 },
       note: "Quinta San Carlos, San Pedro Tesistán, Jocotepec : sur la rive du lac de Chapala, à environ 1 h de l'aéroport de Guadalajara.",
     },
     video: '',
-    // Room types and prices from the hotel (rooming list, July 2026, see Notion page
-    // "Hotel Quinta San Carlos - Rooms, Prices & Booking"). Photos from the hotel catalogue.
-    // Euro amounts are approximate (1 MXN = 0.0476 EUR, Nov 22, 2026).
+    // Rooms, prices and photos are on the Accommodation page (habitaciones.html): only the buttons here
     hotelTitle: 'Choisir sa chambre',
-    hotelMode: 'pick',
-    hotelIntro: "L'hôtel est choisi : c'est la Quinta San Carlos. Il reste à choisir sa chambre. Cliquez sur celle que vous préférez.",
+    hotelIntro: "L'hôtel est choisi : c'est la Quinta San Carlos. Regardez les chambres et les prix sur notre page, puis indiquez votre choix dans le formulaire.",
     hotelDates: 'Jeudi 8 avril - dimanche 11 avril · 3 nuits',
-    hotelNote: "Prix par chambre et par nuit, pour deux personnes, petit-déjeuner compris, communiqués par l'hôtel en juillet 2026. Les montants en euros sont approximatifs. Personne supplémentaire (11 ans et plus) : 600 MXN par nuit, environ 29 €. La correspondance entre photos et catégories de prix vient du catalogue de l'hôtel et reste à confirmer avec la réception.",
-    hotels: [
-      { id: 'alcoba', name: 'Alcôve ou chambre sans vue', area: 'Petite chambre · lit Queen', price: '≈ 114 € par nuit pour deux',
-        note: '2 400 MXN par nuit · environ 343 € les 3 nuits. Alcôve de 10 m² (1 lit Queen) ou chambre double sans vue (2 lits Queen).', imgs: pics2('alcoba', 2) },
-      { id: 'jardin', name: 'Vue jardin', area: 'Chambre de 16 m² · rez-de-chaussée', price: '≈ 138 € par nuit pour deux',
-        note: '2 900 MXN par nuit · environ 414 € les 3 nuits. 1 ou 2 lits Queen, jusqu\'à 4 personnes.', imgs: pics2('jardin', 6) },
-      { id: 'superior', name: 'Supérieure avec balcon', area: 'Vue jardin et vue partielle sur le lac', price: '≈ 148 € par nuit pour deux',
-        note: '3 100 MXN par nuit · environ 443 € les 3 nuits. 18 m², balcon, 2 lits Queen, jusqu\'à 4 personnes.', imgs: pics2('superior', 4) },
-      { id: 'huerto', name: 'Chambre Huerto', area: 'Vue jardin · côté verger', price: '≈ 148 € par nuit pour deux',
-        note: '3 100 MXN par nuit · environ 443 € les 3 nuits. 2 lits Queen, jusqu\'à 4 personnes.', imgs: pics2('huerto', 1) },
-      { id: 'huerto-suite', name: 'Suite Huerto', area: 'Suite · lit King', price: '≈ 171 € par nuit pour deux',
-        note: '3 600 MXN par nuit · environ 514 € les 3 nuits. Suite avec coin salon, pour 2 personnes.', imgs: pics2('huerto-suite', 2) },
-      { id: 'master', name: 'Master Suite', area: 'Vue lac · 32 m² · jacuzzi sur le balcon', price: '≈ 195 € par nuit pour deux',
-        note: '4 100 MXN par nuit · environ 586 € les 3 nuits. 1 lit King, pour 2 personnes. Seulement 2 suites.', imgs: pics2('master', 3) },
-    ],
+    hotels: [],
+    hideIdeas: true, // hides the "Pour se faire une idée" / "À vous de voter" block (video, links, polls)
+    bookingOnTop: true, // buttons sit under the hotel title instead of at the bottom of the stop
+    roomsPage: { label: 'Voir les chambres en détail', url: 'habitaciones.html?lang=fr' },
     booking: {
       label: "Réserver avec notre formulaire",
       url: 'https://docs.google.com/forms/d/e/1FAIpQLSdTiIxOzWf0z29W_72ICVVkPD7J_5gQJ43VbzkDw36xYcMsDA/viewform',
-      note: "Merci de ne pas contacter l'hôtel directement : remplissez le formulaire et nous réservons pour vous. On peut aussi le faire pour vous après le vote.",
+      note: "Merci de ne pas contacter l'hôtel directement : remplissez le formulaire et nous réservons pour vous.",
     },
     instagram: [
       { label: '#lagodechapala', url: insta('lagodechapala') },
@@ -190,50 +174,38 @@ const STOPS = [
     dates: 'Dimanche 11 avril - jeudi 15 avril',
     nights: '4 nuits',
     label: 'Étape 03 · Jalisco',
-    title: 'Guadalajara & Tequila',
-    icon: 'agave',
-    text: "La ville de Monse : mariachis, marchés et très bonne cuisine. Une journée est réservée au village de Tequila et à ses champs d'agave bleu, à environ une heure.",
+    title: 'Guadalajara',
+    icon: 'city',
+    text: "La ville de Monse : mariachis, marchés et très bonne cuisine. Le mardi 13 et le mercredi 14 avril, nous visitons Guadalajara avec la famille de Monse.",
     photos: [
+      { src: 'images/guadalajara/restaurant-tlaquepaque.jpg', label: 'Repas dans un restaurant de Tlaquepaque' },
       { src: 'images/hero-guadalajara.jpg', label: 'Guadalajara' },
       { src: 'images/tlaquepaque.jpg', label: 'Tlaquepaque' },
       { src: 'images/centro-historico.jpg', label: 'Centro Histórico' },
-      { label: 'Tequila' },
+      { src: 'images/guadalajara/rue-jacarandas.jpg', label: 'Une rue bordée de jacarandas' }, // small file (329 px): replace with the original
     ],
-    video: '',
-    booking: {
-      label: 'Voir les hôtels',
-      url: hotels('Guadalajara', '2027-04-11', '2027-04-15'),
-      note: "Le lien de réservation définitif viendra ici après le vote.",
-    },
+    video: null, // null = no video box at all ('' = "à venir" placeholder)
+    // One proposal, yes / no vote. Price read on Booking.com on Dec 27, 2026, for the family's
+    // booking: 2 twin rooms with breakfast, 7 adults + 2 children (1 and 4 years old).
+    hotelTitle: "L'hôtel à Guadalajara",
+    hotelMode: 'yesno',
+    hotelIntro: 'Nous vous proposons cet hôtel pour tout le groupe. Dites-nous simplement oui ou non.',
+    hotelDates: 'Dimanche 11 avril - jeudi 15 avril · 4 nuits',
+    hotelNote: 'Prix relevé sur Booking.com le 27 décembre 2026, taxes et réduction Genius de 10 % comprises (1 121 € sans la réduction). Il peut changer.',
+    hotels: [
+      { id: 'antre', name: 'Hotel Antré Chapultepec', area: 'Hôtel · Avenida Vallarta, Guadalajara', rating: '9,3', price: '1 009 € pour le groupe · 4 nuits',
+        note: '7 adultes et 2 enfants, petit-déjeuner compris, soit environ 144 € par adulte pour les 4 nuits. 2 chambres de 35 m² avec 2 lits doubles chacune. Annulation gratuite avant le 9 avril 2027.',
+        imgs: pics('antre'), url: 'https://www.booking.com/hotel/mx/antre-guadalajara.fr.html?checkin=2027-04-11&checkout=2027-04-15&group_adults=7&group_children=2&age=1&age=4&req_adults=7&req_children=2&req_age=1&req_age=4&no_rooms=1&nflt=mealplan%3D1&selected_currency=EUR' },
+    ],
     instagram: [
       { label: '#guadalajara', url: insta('guadalajara') },
-      { label: '#tequilajalisco', url: insta('tequilajalisco') },
       { label: '#tlaquepaque', url: insta('tlaquepaque') },
     ],
     links: [
-      { label: 'Le village de Tequila sur la carte', url: maps('Tequila Jalisco') },
       { label: 'Colonia Americana', url: maps('Colonia Americana Guadalajara') },
       { label: 'Nos conseils pour Guadalajara', url: 'recomendaciones.html#sec-gdl' },
     ],
     polls: [
-      {
-        id: 'gdl-hotel', type: 'one',
-        q: "Choisir l'hôtel",
-        hint: "Pour l'instant des quartiers, les hôtels suivront.",
-        options: [
-          { id: 'americana', label: 'Colonia Americana', meta: 'Cafés, bars et avenues bordées d\'arbres' },
-          { id: 'centro', label: 'Centro Histórico', meta: 'Cathédrale, places et vieille ville au pied de l\'hôtel' },
-          { id: 'tlaquepaque', label: 'Tlaquepaque', meta: 'Quartier des artisans, calme et coloré' },
-        ],
-      },
-      {
-        id: 'gdl-tequila', type: 'one',
-        q: 'Quel jour pour Tequila ?',
-        options: [
-          { id: 'mon', label: 'Lundi 12 avril', meta: 'Juste après le week-end du mariage' },
-          { id: 'tue', label: 'Mardi 13 avril', meta: "Un jour de repos d'abord" },
-        ],
-      },
       {
         id: 'gdl-todo', type: 'many',
         q: 'Et quoi d\'autre ?',
@@ -247,6 +219,31 @@ const STOPS = [
     ],
   },
   {
+    // Day trip during the Guadalajara stay: gets its own day in the calendar, no vote
+    id: 'tequila',
+    dayTrip: true,
+    color: 'agave',
+    from: 12, to: 13,
+    dates: 'Lundi 12 avril',
+    nights: '1 journée',
+    label: 'Excursion · Depuis Guadalajara',
+    title: 'Tequila',
+    icon: 'agave',
+    text: "Nous partons tous ensemble à Tequila : le village et ses champs d'agave bleu, à environ une heure de Guadalajara. Le soir, retour à l'hôtel.",
+    photos: [],
+    video: 'https://www.youtube.com/watch?v=iO7DAbxoARo', // Océ Report
+    videoLabel: 'Sur la route de la tequila, à Amatitán',
+    // Mikel's own drone video (Dec 1, 2023), compressed to 720p without sound
+    clip: { src: 'videos/tequila-drone.mp4', poster: 'images/tequila-drone.jpg', label: 'Le village de Tequila vu du ciel, filmé par Mikel en 2023' },
+    instagram: [
+      { label: '#tequilajalisco', url: insta('tequilajalisco') },
+    ],
+    links: [
+      { label: 'Le village de Tequila sur la carte', url: maps('Tequila Jalisco') },
+    ],
+    polls: [],
+  },
+  {
     id: 'vuelta',
     color: 'soft',
     from: 15, to: 21,
@@ -256,8 +253,18 @@ const STOPS = [
     title: 'Retour aux Caraïbes',
     icon: 'sun',
     text: "Vol retour vers Cancún et une dernière semaine au bord de la mer, avant de rentrer le mercredi 21 avril. Encore ouvert : toutes les idées sont les bienvenues.",
-    photos: [{ label: 'Tulum' }, { label: 'Mérida' }, { label: 'Isla Mujeres' }, { label: 'Plage' }],
-    video: '',
+    // Mikel's own photos, 2018
+    photos: [
+      { src: 'images/caraibes/plage-palapas.jpg', label: 'Plage et palapas' },
+      { src: 'images/caraibes/chichen-itza.jpg', label: 'La pyramide de Chichén Itzá' },
+      { src: 'images/caraibes/cenote.jpg', label: 'Baignade dans un cénote' },
+      { src: 'images/caraibes/vue-drone.jpg', label: 'La côte vue du ciel' },
+      { src: 'images/caraibes/pelican.jpg', label: 'Un pélican au-dessus de l\'eau turquoise' },
+      { src: 'images/caraibes/plage-palmiers.jpg', label: 'Plage sous les palmiers' },
+    ],
+    routeMap: { src: 'images/caraibes/carte-yucatan.jpg', label: 'Idées d\'étapes dans le Yucatán, au départ de Cancún' },
+    votesOnly: true, // no "Pour se faire une idée" column, just the vote
+    video: null, // no video here; paste a YouTube link to show one
     booking: { label: 'Lien de réservation', url: '', note: 'À planifier.' },
     instagram: [
       { label: '#tulum', url: insta('tulum') },
@@ -272,10 +279,21 @@ const STOPS = [
         id: 'vuelta-todo', type: 'many',
         q: 'Que met-on au programme ?',
         hint: 'Cochez tout ce qui vous tente.',
+        // Every stop on the map above (main stops, day trips, "if you have more time") + Isla Mujeres
         options: [
-          { id: 'tulum', label: 'Tulum', meta: "Des ruines au-dessus d'une plage turquoise" },
-          { id: 'merida', label: 'Mérida', meta: 'Ville coloniale, le cœur du Yucatán' },
+          { id: 'cancun', label: 'Cancún', meta: 'Longues plages de sable blanc, et notre aéroport' },
           { id: 'isla', label: 'Isla Mujeres', meta: 'Petite île, en ferry depuis Cancún' },
+          { id: 'holbox', label: 'Isla Holbox', meta: 'Île tranquille aux rues de sable, en ferry' },
+          { id: 'valladolid', label: 'Valladolid', meta: 'Petite ville coloniale colorée, entourée de cénotes' },
+          { id: 'chichen', label: 'Chichén Itzá', meta: 'La grande pyramide maya, près de Valladolid' },
+          { id: 'merida', label: 'Mérida', meta: 'Ville coloniale, le cœur du Yucatán' },
+          { id: 'izamal', label: 'Izamal', meta: 'La ville jaune et son grand couvent' },
+          { id: 'uxmal', label: 'Uxmal', meta: 'Cité maya au sud de Mérida' },
+          { id: 'tulum', label: 'Tulum', meta: "Des ruines au-dessus d'une plage turquoise" },
+          { id: 'coba', label: 'Cobá', meta: 'Ruines mayas dans la jungle, près de Tulum' },
+          { id: 'sian-kaan', label: "Sian Ka'an", meta: 'Réserve naturelle : lagunes, mangrove et oiseaux' },
+          { id: 'bacalar', label: 'Bacalar', meta: 'La lagune aux sept couleurs, tout au sud' },
+          { id: 'coloradas', label: 'Las Coloradas', meta: 'Les lagunes de sel roses, sur la côte nord' },
         ],
       },
     ],
@@ -301,6 +319,7 @@ const youtubeId = v => {
 };
 
 const ICONS = {
+  city: '<path d="M4 28h24"/><path d="M6 28V13h6v15M20 28V13h6v15"/><path d="M6 13l3-9 3 9M20 13l3-9 3 9"/><path d="M12 18c1-4 7-4 8 0"/><path d="M14 28v-5a2 2 0 0 1 4 0v5"/>',
   palm: '<path d="M16 29V14"/><path d="M16 14C13 9 8 8 4 10"/><path d="M16 14C19 9 24 8 28 10"/><path d="M16 14C12 12 8 14 6 18"/><path d="M16 14C20 12 24 14 26 18"/><path d="M16 14C16 9 15 6 13 4"/>',
   rings: '<circle cx="12" cy="18" r="7"/><circle cx="20" cy="18" r="7"/><path d="M14 6l2-3 2 3-2 2z"/>',
   agave: '<path d="M16 28V8"/><path d="M16 28C12 22 9 16 8 10"/><path d="M16 28C20 22 23 16 24 10"/><path d="M16 28C10 25 6 21 3 16"/><path d="M16 28C22 25 26 21 29 16"/><path d="M9 28h14"/>',
@@ -414,6 +433,13 @@ function pmRow(poll, t) {
       (t.plus.length ? '<p class="fam-pm__names"><span>Choix</span>' + dots(t.plus, 'fam-dot--plus') + '</p>' : '<p class="fam-pm__names fam-pm__names--none">Personne pour l\'instant</p>');
   }
   const my = voter ? pmOf(poll.id, voter)[t.o.id] : 0;
+  if (poll.mode === 'yesno') {
+    const yn = (val, label, n) => '<button type="button" class="fam-pm fam-pm--yn fam-pm--' + (val > 0 ? 'plus' : 'minus') + (my === val ? ' is-on' : '') + '" data-poll="' + poll.id + '" data-opt="' + esc(t.o.id) + '" data-pm="' + val + '" aria-pressed="' + (my === val) + '"><b>' + label + '</b><span>' + n + '</span></button>';
+    const who = (label, list, cls) => list.length ? '<p class="fam-pm__names"><span>' + label + '</span>' + dots(list, cls) + '</p>' : '';
+    return '<div class="fam-pm__row">' + yn(1, 'Oui', t.plus.length) + yn(-1, 'Non', t.minus.length) +
+      '<span class="fam-poll__kind fam-pm__count">' + (t.plus.length + t.minus.length) + ' sur ' + VOTERS.length + ' ont voté</span></div>' +
+      who('Oui', t.plus, 'fam-dot--plus') + who('Non', t.minus, 'fam-dot--minus');
+  }
   const btn = (val, sym, label, n) => '<button type="button" class="fam-pm fam-pm--' + (val > 0 ? 'plus' : 'minus') + (my === val ? ' is-on' : '') + '" data-poll="' + poll.id + '" data-opt="' + esc(t.o.id) + '" data-pm="' + val + '" aria-pressed="' + (my === val) + '" aria-label="' + label + '"><b>' + sym + '</b><span>' + n + '</span></button>';
   const names = (label, list, cls) => list.length ? '<p class="fam-pm__names"><span>' + label + '</span>' + dots(list, cls) + '</p>' : '';
   return '<div class="fam-pm__row">' + btn(1, '+', 'Plus', t.plus.length) + btn(-1, '−', 'Moins', t.minus.length) +
@@ -456,7 +482,7 @@ function hotelCards(poll) {
               '<span class="fam-slider__count">1 / ' + list.length + '</span>'
             : '') +
         '</div>'
-      : '<div class="fam-hotel__img ph" data-label="Photo"></div>';
+      : poll.mode === 'yesno' ? '' : '<div class="fam-hotel__img ph" data-label="Photo"></div>';
     return '<article class="fam-hotel">' + img +
       '<div class="fam-hotel__body">' +
         '<p class="fam-mini">' + esc(h.area || '') + (h.rating ? ' · ' + esc(h.rating) + ' / 10' : '') + '</p>' +
@@ -474,12 +500,15 @@ function hotelSection(s) {
   const head = '<div class="fam-hotels__head"><h3 class="fam-h3">' + esc(s.hotelTitle || 'Choisir le logement') + '</h3><p class="fam-stop__dates">' + esc(s.hotelDates || s.dates) + '</p></div>';
   const slot = '<article class="fam-hotel fam-hotel--empty"><div class="fam-hotel__img ph" data-label="Photo"></div><div class="fam-hotel__body"><p class="fam-mini">Booking.com</p><h4>Logement à ajouter</h4><p class="fam-hotel__note">Nom, prix pour les 3 nuits et lien.</p></div></article>';
   const slots = slot.repeat(s.hotelSlots || (s.hotelPoll ? 0 : 3));
+  // Hotel already chosen, rooms listed on another page: title, intro and buttons only
+  if (!s.hotelPoll && s.bookingOnTop) return '<section class="fam-hotels">' + head + '<p class="fam-where__note">' + esc(s.hotelIntro) + '</p>' + bookingRow(s) + '</section>';
   if (!s.hotelPoll) return '<section class="fam-hotels">' + head + '<div class="fam-hotels__grid">' + slots + '</div></section>';
   return '<section class="fam-hotels">' + head +
     '<p class="fam-where__note">' + esc(s.hotelIntro || 'Donnez un plus ou un moins à chaque logement. Le graphique additionne les votes de toute la famille et se met à jour en direct.') + '</p>' +
-    '<div class="fam-hotels__grid">' + hotelCards(s.hotelPoll) + slots + '</div>' +
+    (s.bookingOnTop ? bookingRow(s) : '') +
+    '<div class="fam-hotels__grid' + (s.hotelPoll.mode === 'yesno' ? ' fam-hotels__grid--one' : '') + '">' + hotelCards(s.hotelPoll) + slots + '</div>' +
     (s.hotelNote ? '<p class="fam-book__note">' + esc(s.hotelNote) + '</p>' : '') +
-    '<div class="fam-graph" data-graph="' + s.hotelPoll.id + '" aria-live="polite">' + pmGraph(s.hotelPoll) + '</div></section>';
+    (s.hotelPoll.mode === 'yesno' ? '' : '<div class="fam-graph" data-graph="' + s.hotelPoll.id + '" aria-live="polite">' + pmGraph(s.hotelPoll) + '</div>') + '</section>';
 }
 
 function renderPoll(id) {
@@ -498,6 +527,18 @@ function renderPoll(id) {
   if (el) el.innerHTML = pollInner(poll);
 }
 
+// Booking button (plus the optional link to the rooms page) and its note
+function bookingRow(s) {
+  if (!s.booking) return '';
+  const booking = s.booking.url
+    ? '<a class="fam-book" href="' + esc(s.booking.url) + '" target="_blank" rel="noopener">' + esc(s.booking.label) + ' <span aria-hidden="true">→</span></a>'
+    : '<span class="fam-book fam-book--off">' + esc(s.booking.label) + ' · bientôt</span>';
+  const rooms = s.roomsPage
+    ? '<a class="fam-book fam-book--alt" href="' + esc(s.roomsPage.url) + '" target="_blank" rel="noopener">' + esc(s.roomsPage.label) + ' <span aria-hidden="true">→</span></a>'
+    : '';
+  return '<div class="fam-bookrow' + (s.bookingOnTop ? ' fam-bookrow--top' : '') + '"><div class="fam-bookrow__btns">' + booking + rooms + '</div><p class="fam-book__note">' + esc(s.booking.note || '') + '</p></div>';
+}
+
 function stopHtml(s, i) {
   const photos = s.photos.map((p, n) => {
     const cls = 'fam-photo fam-photo--' + (n + 1);
@@ -509,22 +550,32 @@ function stopHtml(s, i) {
   const vid = youtubeId(s.video);
   const video = vid
     ? '<div class="fam-video"><iframe src="https://www.youtube-nocookie.com/embed/' + vid + '" title="' + esc(s.title) + ' vidéo" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' + (s.videoLabel ? '<p class="fam-book__note">' + esc(s.videoLabel) + '</p>' : '')
-    : '<div class="fam-video fam-video--empty"><span class="fam-video__play" aria-hidden="true"></span><span>Vidéo YouTube · à venir</span></div>';
+    : s.video === null ? '' : '<div class="fam-video fam-video--empty"><span class="fam-video__play" aria-hidden="true"></span><span>Vidéo YouTube · à venir</span></div>';
+
+  // Our own video file, shown under the YouTube one (only loads when someone presses play)
+  const clip = s.clip
+    ? '<div class="fam-video fam-video--clip"><video controls playsinline muted preload="none" poster="' + esc(s.clip.poster) + '" src="' + esc(s.clip.src) + '" aria-label="' + esc(s.clip.label) + '"></video></div><p class="fam-book__note">' + esc(s.clip.label) + '</p>'
+    : '';
 
   const li = l => '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a></li>';
-  const booking = s.booking.url
-    ? '<a class="fam-book" href="' + esc(s.booking.url) + '" target="_blank" rel="noopener">' + esc(s.booking.label) + ' <span aria-hidden="true">→</span></a>'
-    : '<span class="fam-book fam-book--off">' + esc(s.booking.label) + ' · bientôt</span>';
 
   const polls = s.polls.length
     ? s.polls.map(p => '<div class="fam-poll" data-poll-box="' + p.id + '">' + pollInner(p) + '</div>').join('')
     : s.hotelPoll ? '<div class="fam-poll fam-poll--none"><h4>Le vote est plus haut</h4><p class="fam-poll__hint">Choisissez votre chambre dans la liste, le résultat s\'affiche en direct.</p></div>'
     : '<div class="fam-poll fam-poll--none"><h4>Rien à voter ici</h4><p class="fam-poll__hint">Ici, tout est décidé. Il ne reste plus qu\'à danser.</p></div>';
 
+  const linkCols = '<div class="fam-linkcols">' +
+    '<div><p class="fam-mini">Instagram</p><ul class="fam-links">' + s.instagram.map(li).join('') + '</ul></div>' +
+    '<div><p class="fam-mini">Liens</p><ul class="fam-links">' + s.links.map(li).join('') + '</ul></div>' +
+  '</div>';
+  // Day trip: nothing to vote on, so the video sits next to the links
+  const dayCols = '<div class="fam-cols fam-cols--day"><div class="fam-feel"><h3 class="fam-h3">Pour se faire une idée</h3>' + video + clip + '</div>' +
+    '<div class="fam-feel"><h3 class="fam-h3">À découvrir</h3>' + linkCols + '</div></div>';
+
   return '<article class="fam-stop fam-stop--' + s.color + '" id="stop-' + s.id + '">' +
     '<aside class="fam-date">' +
       '<span class="fam-date__icon">' + icon(s.icon) + '</span>' +
-      '<span class="fam-date__nums">' + pad2(s.from) + '<i>-</i>' + pad2(s.to) + '</span>' +
+      '<span class="fam-date__nums">' + pad2(s.from) + (s.dayTrip ? '' : '<i>-</i>' + pad2(s.to)) + '</span>' +
       '<span class="fam-date__month">Avril 2027</span>' +
       '<span class="fam-date__nights">' + esc(s.nights) + '</span>' +
     '</aside>' +
@@ -533,20 +584,19 @@ function stopHtml(s, i) {
       '<h2 class="fam-stop__title">' + esc(s.title) + '</h2>' +
       '<p class="fam-stop__dates">' + esc(s.dates) + '</p>' +
       '<p class="fam-stop__text">' + esc(s.text) + '</p>' +
-      '<div class="fam-photos">' + photos + '</div>' +
+      (photos ? '<div class="fam-photos' + (s.photos.length === 3 ? ' fam-photos--three' : s.photos.length === 5 ? ' fam-photos--five' : s.photos.length === 6 ? ' fam-photos--six' : '') + '">' + photos + '</div>' : '') +
+      // Illustrated map under the photos; a click opens it full size
+      (s.routeMap ? '<figure class="fam-route"><a href="' + esc(s.routeMap.src) + '" target="_blank" rel="noopener"><img src="' + esc(s.routeMap.src) + '" alt="' + esc(s.routeMap.label) + '" width="1100" height="880" loading="lazy" /></a><figcaption class="fam-book__note">' + esc(s.routeMap.label) + '</figcaption></figure>' : '') +
       whereSection(s) +
       hotelSection(s) +
-      '<div class="fam-cols">' +
-        '<div class="fam-feel">' +
-          '<h3 class="fam-h3">Pour se faire une idée</h3>' + video +
-          '<div class="fam-linkcols">' +
-            '<div><p class="fam-mini">Instagram</p><ul class="fam-links">' + s.instagram.map(li).join('') + '</ul></div>' +
-            '<div><p class="fam-mini">Liens</p><ul class="fam-links">' + s.links.map(li).join('') + '</ul></div>' +
-          '</div>' +
-          '<div class="fam-bookrow">' + booking + '<p class="fam-book__note">' + esc(s.booking.note || '') + '</p></div>' +
-        '</div>' +
+      (s.hideIdeas ? '' : s.dayTrip ? dayCols : '<div class="fam-cols' + (s.votesOnly ? ' fam-cols--votes' : '') + '">' +
+        (s.votesOnly ? '' : '<div class="fam-feel">' +
+          '<h3 class="fam-h3">Pour se faire une idée</h3>' + video + clip +
+          linkCols +
+          (s.bookingOnTop ? '' : bookingRow(s)) +
+        '</div>') +
         '<div class="fam-votes"><h3 class="fam-h3">À vous de voter</h3>' + polls + '</div>' +
-      '</div>' +
+      '</div>') +
     '</div>' +
   '</article>';
 }
@@ -569,7 +619,7 @@ function renderRibbon() {
   let html = '';
   for (let d = 5; d <= 21; d++) {
     // A travel day belongs to the stop we arrive at
-    const s = STOPS.find(x => d >= x.from && d < x.to) || STOPS[STOPS.length - 1];
+    const s = STOPS.find(x => x.dayTrip && d === x.from) || STOPS.find(x => d >= x.from && d < x.to) || STOPS[STOPS.length - 1];
     const cls = ['fam-day', 'fam-day--' + s.color];
     if (d === 10) cls.push('is-wedding');
     if (STOPS.some(x => x.from === d) || d === 21) cls.push('is-travel');
@@ -578,7 +628,7 @@ function renderRibbon() {
   }
   document.getElementById('famRibbon').innerHTML = html;
   document.getElementById('famLegend').innerHTML = STOPS.map(s =>
-    '<a href="#stop-' + s.id + '" class="fam-leg fam-leg--' + s.color + '"><i></i>' + esc(s.title) + ' <span>' + s.from + '-' + s.to + '</span></a>').join('');
+    '<a href="#stop-' + s.id + '" class="fam-leg fam-leg--' + s.color + '"><i></i>' + esc(s.title) + ' <span>' + s.from + (s.dayTrip ? '' : '-' + s.to) + '</span></a>').join('');
 }
 
 function renderVoter() {

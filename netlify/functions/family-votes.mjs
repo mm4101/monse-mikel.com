@@ -16,7 +16,7 @@ const json = (data) => Response.json(data, { headers: { 'cache-control': 'no-sto
 function cleanValue(value) {
   if (Array.isArray(value)) {
     const list = value.filter(v => typeof v === 'string' && ID.test(v));
-    return list.length === value.length && list.length <= 12 ? list : null;
+    return list.length === value.length && list.length <= 20 ? list : null;
   }
   if (value && typeof value === 'object') {
     const keys = Object.keys(value);
