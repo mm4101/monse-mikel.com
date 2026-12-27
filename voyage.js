@@ -226,12 +226,13 @@ const STOPS = [
     title: 'Retour aux Caraïbes',
     icon: 'sun',
     text: "Vol vers Mérida, puis une dernière semaine entre le Yucatán et la mer, avant de rentrer le mercredi 21 avril. Encore ouvert : toutes les idées sont les bienvenues.",
-    // Direct flight we suggest. Price read on Google Flights on Dec 27, 2026: one adult, one way, no bags.
+    // Booked with Viva on Dec 27, 2026. Keep the booking code and passenger names off this page.
+    // Paid 23 187.78 MXN; euros at the rate of the Guadalajara hotel booking the same day (21.23 MXN for 1 €).
     flight: {
+      booked: true,
       from: 'Guadalajara', fromCode: 'GDL', dep: '14:18', to: 'Mérida', toCode: 'MID', arr: '16:37',
-      date: 'Jeudi 15 avril', airline: 'Viva', number: 'VB7180', price: '48 €',
-      note: 'Prix par adulte, aller simple, sans bagage cabine ni valise, relevé le 27 décembre 2026. Il peut changer.',
-      url: 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA0LTE1agcIARIDR0RMcgcIARIDTUlEQAFIAXABggELCP___________wGYAQI&hl=fr&curr=EUR',
+      date: 'Jeudi 15 avril', airline: 'Viva', number: 'VB7180', price: '≈ 1 092 €', priceFor: 'pour le groupe',
+      note: '8 adultes et 2 enfants (23 188 pesos mexicains). Départ du terminal 1. Compris pour chacun, sauf le bébé : un petit sac, un bagage cabine de 15 kg et une valise de 25 kg.',
     },
     // Mikel's own photos, 2018
     photos: [
