@@ -421,3 +421,6 @@
 .fam-flight__no { font-size: 13px; color: var(--sage); margin: 4px 0 8px; }
 .fam-flight .fam-book__note { grid-column: 1 / -1; margin-top: 0; }
 @media (max-width: 700px) { .fam-flight { grid-template-columns: minmax(0, 1fr); padding: 20px 18px; } .fam-flight__route { gap: 12px; } .fam-flight__time { font-size: 26px; } }
+
+/* Hotel already booked: replaces the vote buttons */
+.fam-booked { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--forest); }

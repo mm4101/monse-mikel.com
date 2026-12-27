@@ -8,12 +8,12 @@
 //    dayTrip  - true = one-day excursion inside another stop (own day in the calendar)
 //    video    - a YouTube link or video id                ('' = placeholder, null = nothing)
 //    clip     - our own video file: { src, poster, label }, shown under the YouTube video
-//    flight   - the suggested flight to get there: { from, fromCode, dep, to, toCode, arr, date, airline, number, price, note, url }
+//    flight   - the flight to get there (booked: true = "Vol réservé", else "Vol proposé"): { from, fromCode, dep, to, toCode, arr, date, airline, number, price, priceFor, note, url }
 //    routeMap - a map picture under the photos: { src, label }
 //    hotels   - the Booking.com listings to vote on:
 //               { id, name, area, img, price, rating, url, note }
 //               (once filled, the hotel vote replaces any poll marked untilHotels)
-//    hotelMode - 'pm' (plus/minus, default), 'pick' (choose one), 'yesno' (one proposal)
+//    hotelMode - 'pm' (plus/minus, default), 'pick' (choose one), 'yesno' (one proposal), 'booked' (decided, no vote)
 //    booking  - { label, url, note }   (bookingOnTop: true = shown above the hotel cards)
 //    roomsPage - { label, url }  second button next to the booking one
 //    instagram / links - the "pour se faire une idée" bullet points
@@ -34,7 +34,6 @@ const insta = tag => 'https://www.instagram.com/explore/tags/' + tag + '/';
 const hotels = (place, from, to) =>
   'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(place) + '&checkin=' + from + '&checkout=' + to;
 
-const bk = slug => 'https://www.booking.com/hotel/mx/' + slug + '.fr.html?checkin=2027-04-05&checkout=2027-04-08&group_adults=10&no_rooms=6&group_children=2&age=1&age=4';
 const pics = (id, n = 6) => Array.from({ length: n }, (_, i) => 'images/hotels/' + id + '-' + (i + 1) + '.jpg');
 
 const STOPS = [
@@ -55,47 +54,23 @@ const STOPS = [
       // { label: 'Xcaret' },
     ],
     where: {
-      map: { q: 'Playa del Carmen, Quintana Roo, Mexico', z: 9 },
+      map: { q: '20.61618,-87.08568', z: 13 },
       aerial: { src: 'images/playa-aerial-1.jpg', caption: 'Playa del Carmen vue du ciel', credit: 'Photo : dronepicr, CC BY 2.0' },
-      note: "Playa del Carmen est à environ 50 min au sud de l'aéroport de Cancún, Puerto Morelos à mi-chemin, à environ 20 min.",
+      note: "Notre hôtel est à Playacar, au sud de Playa del Carmen, à environ 50 min de l'aéroport de Cancún.",
     },
     video: 'https://www.youtube.com/watch?v=xTj1kJgYuHU', // official Xcaret channel
     videoLabel: 'Xcaret, le parc en vidéo',
+    // Booked on Booking.com (Dec 27, 2026). Keep booking numbers and names off this page.
+    // Six photos: images/hotels/eurostars-1.jpg ... eurostars-6.jpg
+    hotelTitle: 'Notre hôtel à Playa del Carmen',
+    hotelMode: 'booked',
+    hotelIntro: "C'est réservé : nous logeons à Playacar, un quartier calme de Playa del Carmen.",
     hotelDates: 'Lundi 5 avril - jeudi 8 avril · 3 nuits',
-    hotelNote: 'Prix pour deux = une chambre pour 2 personnes, les 3 nuits, taxes comprises, relevé sur Booking.com le 29 novembre. Prix du groupe = proposition de Booking pour 10 adultes et 2 enfants. Pour Corasol, le prix pour deux est le total divisé par 5 couples. Les prix peuvent changer.',
-    // Residences (apartments) from Booking.com. Photos: save one per place as
-    // images/hotels/<id>.jpg (Booking.com does not allow linking its photos directly).
-    // Sorted by price for two people (one room, 3 nights), read on Booking.com on Nov 29, 2026.
-    // The group price is Booking's proposal for 10 adults + 2 children.
-    // Six photos per place: images/hotels/<id>-1.jpg ... <id>-6.jpg
     hotels: [
-      { id: 'corasol', name: 'Corasol - Relaxed Stay with Terrace', area: 'Résidence · Playa del Carmen', rating: '9,2', price: '≈ 114 € pour deux · 3 nuits',
-        note: '569 € pour le groupe : 2 appartements de 94 m² (2 chambres, 2 salles de bain, cuisine, balcon), partagés à 10 adultes. Piscine sur le toit. Annulation gratuite avant le 31 mars 2027. Un appartement pour deux seulement : 221 €.',
-        imgs: pics('corasol'), url: bk('relaxed-stay-with-terrace-amp-full-amenities') },
-      { id: 'caribe-maya', name: 'Hotel Riviera Caribe Maya', area: 'Hôtel · Centro, Playa del Carmen', rating: '8,5', price: '157 € pour deux · 3 nuits',
-        note: 'Chambre double avec balcon. Groupe : 1 114 € pour 6 chambres. À 0,9 km du centre.',
-        imgs: pics('caribe-maya'), url: bk('riviera-caribe-maya') },
-      { id: 'eurostars', name: 'Eurostars Hacienda Vista Real', area: 'Hôtel · Playacar, Playa del Carmen', rating: '8,7', price: '227 € pour deux · 3 nuits',
-        note: 'Chambre double Deluxe, petit-déjeuner compris. Groupe : 2 686 € pour 4 chambres communicantes.',
-        imgs: pics('eurostars'), url: bk('eurostarshaciendavistareal') },
-      { id: 'del-sol', name: 'Hotel Riviera Del Sol', area: 'Hôtel · Centro, Playa del Carmen', rating: '8,4', price: '273 € pour deux · 3 nuits',
-        note: 'Suite Queen. Groupe : 1 916 € pour 6 suites.',
-        imgs: pics('del-sol'), url: bk('riviera-del-sol') },
-      { id: 'amar', name: 'Hotel Amar Inn', area: 'Hôtel · Puerto Morelos', rating: '8,8', price: '334 € pour deux · 3 nuits',
-        note: 'Bungalow, petit-déjeuner compris, annulation gratuite. Groupe : 1 768 €. À 0,8 km du centre.',
-        imgs: pics('amar'), url: bk('amar-inn') },
-      { id: 'acanto', name: 'Acanto Hotel Playa del Carmen', area: 'Hôtel · Centro, Playa del Carmen', rating: '8,4', price: '425 € pour deux · 3 nuits',
-        note: 'Chambre King, petit-déjeuner compris, annulation gratuite. Groupe : 2 253 € pour 2 chambres et 3 suites. À 0,5 km du centre.',
-        imgs: pics('acanto'), url: bk('acanto-boutique') },
-      { id: 'lafitte', name: 'Petit Lafitte Beach Front Hotel & Bungalows', area: 'Hôtel · Playa del Carmen', rating: '8,6', price: '451 € pour deux · 3 nuits',
-        note: 'Chambre classique, petit-déjeuner compris. Groupe : 2 852 € pour 5 chambres. Sur la plage, à 6,1 km du centre.',
-        imgs: pics('lafitte'), url: bk('petit-lafitte') },
+      { id: 'eurostars', name: 'Eurostars Hacienda Vista Real', area: 'Hôtel · Playacar, Playa del Carmen', rating: '8,7', price: '1 067 € pour le groupe · 3 nuits',
+        note: "6 adultes et 2 enfants, petit-déjeuner et taxes compris. 4 chambres : 3 doubles Deluxe et 1 familiale. Arrivée le lundi à partir de 15 h, départ le jeudi avant midi. Prévoir une pièce d'identité. Le sauna et le jacuzzi du spa sont temporairement fermés pour travaux.",
+        imgs: pics('eurostars'), url: 'https://www.booking.com/hotel/mx/eurostarshaciendavistareal.fr.html' },
     ],
-    booking: {
-      label: 'Voir d\'autres logements',
-      url: hotels('Playa del Carmen', '2027-04-05', '2027-04-08'),
-      note: "Le lien de réservation définitif viendra ici après le vote.",
-    },
     instagram: [
       { label: '#playadelcarmen', url: insta('playadelcarmen') },
       { label: '#puertomorelos', url: insta('puertomorelos') },
@@ -107,14 +82,6 @@ const STOPS = [
       { label: 'Parc Xcaret', url: 'https://www.xcaret.com/fr/' },
     ],
     polls: [
-      {
-        id: 'caribe-base', type: 'one', untilHotels: true,
-        q: 'Où loge-t-on ?',
-        options: [
-          { id: 'playa', label: 'Playa del Carmen', meta: "Ville animée, beach clubs, Xcaret à côté · environ 50 min de l'aéroport" },
-          { id: 'morelos', label: 'Puerto Morelos', meta: "Village de pêcheurs tranquille, snorkeling sur le récif · environ 20 min de l'aéroport" },
-        ],
-      },
       {
         id: 'caribe-todo', type: 'many',
         q: 'Que fait-on ?',
@@ -137,12 +104,12 @@ const STOPS = [
     title: 'Le mariage',
     icon: 'rings',
     text: "Vol de Cancún à Guadalajara dans l'après-midi, puis direction la Quinta San Carlos, au bord du lac. Soirée d'accueil le vendredi 9 avril, le grand jour le samedi 10 avril.",
-    // Direct flight we suggest. Price read on Google Flights on Dec 27, 2026: one adult, one way, no bags.
+    // Booked with Viva on Dec 27, 2026. Keep the booking code and passenger names off this page.
     flight: {
+      booked: true,
       from: 'Cancún', fromCode: 'CUN', dep: '15:40', to: 'Guadalajara', toCode: 'GDL', arr: '17:40',
-      date: 'Jeudi 8 avril', airline: 'Viva', number: 'VB4888', price: '75 €',
-      note: 'Prix par adulte, aller simple, sans bagage cabine ni valise, relevé le 27 décembre 2026. Il peut changer.',
-      url: 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA0LTA4agcIARIDQ1VOcgcIARIDR0RMQAFIAXABggELCP___________wGYAQI&hl=fr&curr=EUR',
+      date: 'Jeudi 8 avril', airline: 'Viva', number: 'VB4888', price: '884 €', priceFor: 'pour le groupe',
+      note: '6 adultes et 2 enfants. Départ du terminal 2, arrivée au terminal 1. Compris pour chacun, sauf le bébé : un petit sac, un bagage cabine de 15 kg et une valise de 25 kg.',
     },
     photos: [], // hotel and room pictures are on the home and Accommodation pages
     where: {
@@ -193,17 +160,15 @@ const STOPS = [
       { src: 'images/guadalajara/rue-jacarandas.jpg', label: 'Une rue bordée de jacarandas' }, // small file (329 px): replace with the original
     ],
     video: null, // null = no video box at all ('' = "à venir" placeholder)
-    // One proposal, yes / no vote. Price read on Booking.com on Dec 27, 2026, for the family's
-    // booking: 2 twin rooms with breakfast, 7 adults + 2 children (1 and 4 years old).
-    hotelTitle: "L'hôtel à Guadalajara",
-    hotelMode: 'yesno',
-    hotelIntro: 'Nous vous proposons cet hôtel pour tout le groupe. Dites-nous simplement oui ou non.',
+    // Booked on Booking.com (Dec 27, 2026). Keep booking numbers and names off this page.
+    hotelTitle: 'Notre hôtel à Guadalajara',
+    hotelMode: 'booked',
+    hotelIntro: "C'est réservé : nous logeons sur l'avenida Vallarta, à Guadalajara.",
     hotelDates: 'Dimanche 11 avril - jeudi 15 avril · 4 nuits',
-    hotelNote: 'Prix relevé sur Booking.com le 27 décembre 2026, taxes et réduction Genius de 10 % comprises (1 121 € sans la réduction). Il peut changer.',
     hotels: [
-      { id: 'antre', name: 'Hotel Antré Chapultepec', area: 'Hôtel · Avenida Vallarta, Guadalajara', rating: '9,3', price: '1 009 € pour le groupe · 4 nuits',
-        note: '7 adultes et 2 enfants, petit-déjeuner compris, soit environ 144 € par adulte pour les 4 nuits. 2 chambres de 35 m² avec 2 lits doubles chacune. Annulation gratuite avant le 9 avril 2027.',
-        imgs: pics('antre'), url: 'https://www.booking.com/hotel/mx/antre-guadalajara.fr.html?checkin=2027-04-11&checkout=2027-04-15&group_adults=7&group_children=2&age=1&age=4&req_adults=7&req_children=2&req_age=1&req_age=4&no_rooms=1&nflt=mealplan%3D1&selected_currency=EUR' },
+      { id: 'antre', name: 'Hotel Antré Chapultepec', area: 'Hôtel · Avenida Vallarta, Guadalajara', rating: '9,3', price: '1 536 € pour le groupe · 4 nuits',
+        note: '9 adultes et 2 enfants, taxes comprises. 5 chambres : 4 avec un lit King-Size, petit-déjeuner compris, et 1 avec 2 lits doubles pour la famille avec enfants, sans petit-déjeuner. Arrivée le dimanche entre 15 h et 23 h 30, départ le jeudi avant midi.',
+        imgs: pics('antre'), url: 'https://www.booking.com/hotel/mx/antre-guadalajara.fr.html' },
     ],
     instagram: [
       { label: '#guadalajara', url: insta('guadalajara') },
@@ -441,6 +406,7 @@ const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
 
 // The vote row of one card
 function pmRow(poll, t) {
+  if (poll.mode === 'booked') return '<p class="fam-booked">Réservé ✓</p>'; // nothing left to vote on
   if (poll.mode === 'pick') {
     const mine = voter && t.plus.includes(voter);
     return '<div class="fam-pm__row"><button type="button" class="fam-hotel__btn' + (mine ? ' is-on' : '') + '" data-poll="' + poll.id + '" data-opt="' + esc(t.o.id) + '" aria-pressed="' + (mine ? 'true' : 'false') + '">' + (mine ? 'Mon choix ✓' : 'Je choisis') + '</button>' +
@@ -521,9 +487,9 @@ function hotelSection(s) {
   return '<section class="fam-hotels">' + head +
     '<p class="fam-where__note">' + esc(s.hotelIntro || 'Donnez un plus ou un moins à chaque logement. Le graphique additionne les votes de toute la famille et se met à jour en direct.') + '</p>' +
     (s.bookingOnTop ? bookingRow(s) : '') +
-    '<div class="fam-hotels__grid' + (s.hotelPoll.mode === 'yesno' ? ' fam-hotels__grid--one' : '') + '">' + hotelCards(s.hotelPoll) + slots + '</div>' +
+    '<div class="fam-hotels__grid' + (['yesno', 'booked'].includes(s.hotelPoll.mode) ? ' fam-hotels__grid--one' : '') + '">' + hotelCards(s.hotelPoll) + slots + '</div>' +
     (s.hotelNote ? '<p class="fam-book__note">' + esc(s.hotelNote) + '</p>' : '') +
-    (s.hotelPoll.mode === 'yesno' ? '' : '<div class="fam-graph" data-graph="' + s.hotelPoll.id + '" aria-live="polite">' + pmGraph(s.hotelPoll) + '</div>') + '</section>';
+    (['yesno', 'booked'].includes(s.hotelPoll.mode) ? '' : '<div class="fam-graph" data-graph="' + s.hotelPoll.id + '" aria-live="polite">' + pmGraph(s.hotelPoll) + '</div>') + '</section>';
 }
 
 function renderPoll(id) {
@@ -559,11 +525,11 @@ function flightCard(f) {
   if (!f) return '';
   const end = (time, city, code) => '<div class="fam-flight__end"><span class="fam-flight__time">' + esc(time) + '</span><span class="fam-flight__city">' + esc(city) + ' <i>' + esc(code) + '</i></span></div>';
   return '<section class="fam-flight">' +
-    '<div class="fam-flight__main"><p class="fam-mini">Vol proposé · ' + esc(f.date) + '</p>' +
+    '<div class="fam-flight__main"><p class="fam-mini">' + (f.booked ? 'Vol réservé ✓' : 'Vol proposé') + ' · ' + esc(f.date) + '</p>' +
       '<div class="fam-flight__route">' + end(f.dep, f.from, f.fromCode) + '<span class="fam-flight__line">Direct</span>' + end(f.arr, f.to, f.toCode) + '</div>' +
     '</div>' +
-    '<div class="fam-flight__side"><p class="fam-flight__price">' + esc(f.price) + ' <span>par adulte</span></p><p class="fam-flight__no">' + esc(f.airline) + ' · ' + esc(f.number) + '</p>' +
-      '<a class="fam-hotel__link" href="' + esc(f.url) + '" target="_blank" rel="noopener">Voir sur Google Flights →</a></div>' +
+    '<div class="fam-flight__side"><p class="fam-flight__price">' + esc(f.price) + ' <span>' + esc(f.priceFor || 'par adulte') + '</span></p><p class="fam-flight__no">' + esc(f.airline) + ' · ' + esc(f.number) + '</p>' +
+      (f.url ? '<a class="fam-hotel__link" href="' + esc(f.url) + '" target="_blank" rel="noopener">Voir sur Google Flights →</a>' : '') + '</div>' +
     '<p class="fam-book__note">' + esc(f.note) + '</p>' +
   '</section>';
 }
