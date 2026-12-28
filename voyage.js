@@ -8,14 +8,16 @@
 //    dayTrip  - true = one-day excursion inside another stop (own day in the calendar)
 //    video    - a YouTube link or video id                ('' = placeholder, null = nothing)
 //    clip     - our own video file: { src, poster, label }, shown under the YouTube video
-//    flight   - the flight to get there (booked: true = "Vol réservé", else "Vol proposé"): { from, fromCode, dep, to, toCode, arr, date, airline, number, price, priceFor, note, url }
+//    flight   - the flight to get there (booked: true = "Vol réservé", else "Vol proposé"): { from, fromCode, dep, to, toCode, arr, date, airline, number, duration, fromPlace, fromMap, toPlace, toMap, note }
+//               (price, priceFor and url still work, but we keep prices off the page)
 //    routeMap - a map picture under the photos: { src, label }
 //    hotels   - the Booking.com listings to vote on:
-//               { id, name, area, img, price, rating, url, note }
+//               { id, name, area, img, address, mapUrl, rating, url, note }
 //               (once filled, the hotel vote replaces any poll marked untilHotels)
 //    hotelMode - 'pm' (plus/minus, default), 'pick' (choose one), 'yesno' (one proposal), 'booked' (decided, no vote)
 //    booking  - { label, url, note }   (bookingOnTop: true = shown above the hotel cards)
 //    roomsPage - { label, url }  second button next to the booking one
+//    blogs    - { label, url }  French travel blogs, listed under the links
 //    instagram / links - the "pour se faire une idée" bullet points
 //               Each person gives a plus or a minus per place; a live graph
 //               shows the pluses, the minuses and the total score.
@@ -67,8 +69,9 @@ const STOPS = [
     hotelIntro: "C'est réservé : nous logeons à Playacar, un quartier calme de Playa del Carmen.",
     hotelDates: 'Lundi 5 avril - jeudi 8 avril · 3 nuits',
     hotels: [
-      { id: 'eurostars', name: 'Eurostars Hacienda Vista Real', area: 'Hôtel · Playacar, Playa del Carmen', rating: '8,7', price: '1 067 € pour le groupe · 3 nuits',
-        note: "6 adultes et 2 enfants, petit-déjeuner et taxes compris. 4 chambres : 3 doubles Deluxe et 1 familiale. Arrivée le lundi à partir de 15 h, départ le jeudi avant midi. Prévoir une pièce d'identité. Le sauna et le jacuzzi du spa sont temporairement fermés pour travaux.",
+      { id: 'eurostars', name: 'Eurostars Hacienda Vista Real', area: 'Hôtel · Playacar, Playa del Carmen', rating: '8,7',
+        address: 'Paseo Chichen Itzá, Ret. 3, Lotes 12 y 13, Villas Pakal, Playacar, 77710 Playa del Carmen', mapUrl: maps('Eurostars Hacienda Vista Real, Playacar, 77710 Playa del Carmen'),
+        note: "6 adultes et 2 enfants, petit-déjeuner compris. 4 chambres : 3 doubles Deluxe et 1 familiale. Arrivée le lundi à partir de 15 h, départ le jeudi avant midi. Prévoir une pièce d'identité. Le sauna et le jacuzzi du spa sont temporairement fermés pour travaux.",
         imgs: pics('eurostars'), url: 'https://www.booking.com/hotel/mx/eurostarshaciendavistareal.fr.html' },
     ],
     instagram: [
@@ -81,18 +84,7 @@ const STOPS = [
       { label: 'Ruta de los Cenotes, Puerto Morelos', url: maps('Ruta de los Cenotes Puerto Morelos') },
       { label: 'Parc Xcaret', url: 'https://www.xcaret.com/fr/' },
     ],
-    polls: [
-      {
-        id: 'caribe-todo', type: 'many',
-        q: 'Que fait-on ?',
-        hint: 'Deux journées complètes : cochez tout ce qui vous tente.',
-        options: [
-          { id: 'chichen', label: 'Chichén Itzá', meta: 'La grande pyramide maya · journée entière' },
-          { id: 'cenotes', label: 'Cénotes', meta: 'Baignade dans les puits naturels de la jungle · demi-journée' },
-          { id: 'xcaret', label: 'Xcaret', meta: 'Parc aquatique et nature en bord de mer · journée entière' },
-        ],
-      },
-    ],
+    polls: [],
   },
   {
     id: 'boda',
@@ -108,8 +100,10 @@ const STOPS = [
     flight: {
       booked: true,
       from: 'Cancún', fromCode: 'CUN', dep: '15:40', to: 'Guadalajara', toCode: 'GDL', arr: '17:40',
-      date: 'Jeudi 8 avril', airline: 'Viva', number: 'VB4888', price: '884 €', priceFor: 'pour le groupe',
-      note: '6 adultes et 2 enfants. Départ du terminal 2, arrivée au terminal 1. Compris pour chacun, sauf le bébé : un petit sac, un bagage cabine de 15 kg et une valise de 25 kg.',
+      date: 'Jeudi 8 avril', airline: 'Viva', number: 'VB4888', duration: '3 h',
+      fromPlace: 'Aéroport de Cancún, terminal 2', fromMap: maps('Cancún International Airport Terminal 2'),
+      toPlace: 'Aéroport de Guadalajara, terminal 1', toMap: maps('Guadalajara International Airport, Carretera Guadalajara-Chapala km 17.5'),
+      note: "Heures locales : à Guadalajara, il est une heure de moins qu'à Cancún. 6 adultes et 2 enfants. Compris pour chacun, sauf le bébé : un petit sac, un bagage cabine de 15 kg et une valise de 25 kg.",
     },
     photos: [], // hotel and room pictures are on the home and Accommodation pages
     where: {
@@ -121,6 +115,7 @@ const STOPS = [
     hotelTitle: 'Choisir sa chambre',
     hotelIntro: "L'hôtel est choisi : c'est la Quinta San Carlos. Regardez les chambres et les prix sur notre page, puis indiquez votre choix dans le formulaire.",
     hotelDates: 'Jeudi 8 avril - dimanche 11 avril · 3 nuits',
+    hotelAddress: { address: 'Quinta San Carlos, Pino Suárez 1A, 45833 San Pedro Tesistán, Jalisco', mapUrl: 'https://maps.app.goo.gl/8WsZzF38iSG434b2A' },
     hotels: [],
     hideIdeas: true, // hides the "Pour se faire une idée" / "À vous de voter" block (video, links, polls)
     bookingOnTop: true, // buttons sit under the hotel title instead of at the bottom of the stop
@@ -166,8 +161,9 @@ const STOPS = [
     hotelIntro: "C'est réservé : nous logeons sur l'avenida Vallarta, à Guadalajara.",
     hotelDates: 'Dimanche 11 avril - jeudi 15 avril · 4 nuits',
     hotels: [
-      { id: 'antre', name: 'Hotel Antré Chapultepec', area: 'Hôtel · Avenida Vallarta, Guadalajara', rating: '9,3', price: '1 536 € pour le groupe · 4 nuits',
-        note: '9 adultes et 2 enfants, taxes comprises. 5 chambres : 4 avec un lit King-Size, petit-déjeuner compris, et 1 avec 2 lits doubles pour la famille avec enfants, sans petit-déjeuner. Arrivée le dimanche entre 15 h et 23 h 30, départ le jeudi avant midi.',
+      { id: 'antre', name: 'Hotel Antré Chapultepec', area: 'Hôtel · Avenida Vallarta, Guadalajara', rating: '9,3',
+        address: 'Avenida Ignacio L. Vallarta 1390, 44160 Guadalajara', mapUrl: maps('Hotel Antré Chapultepec, Avenida Ignacio L Vallarta 1390, 44160 Guadalajara'),
+        note: '9 adultes et 2 enfants. 5 chambres : 4 avec un lit King-Size, petit-déjeuner compris, et 1 avec 2 lits doubles pour la famille avec enfants, sans petit-déjeuner. Arrivée le dimanche entre 15 h et 23 h 30, départ le jeudi avant midi.',
         imgs: pics('antre'), url: 'https://www.booking.com/hotel/mx/antre-guadalajara.fr.html' },
     ],
     instagram: [
@@ -175,21 +171,13 @@ const STOPS = [
       { label: '#tlaquepaque', url: insta('tlaquepaque') },
     ],
     links: [
+      { label: 'Tlaquepaque : céramique, verre soufflé et musique', url: maps('Tlaquepaque Centro') },
+      { label: "Hospicio Cabañas et les fresques d'Orozco", url: maps('Hospicio Cabañas Guadalajara') },
+      { label: "Lucha libre à l'Arena Coliseo", url: maps('Arena Coliseo Guadalajara') },
       { label: 'Colonia Americana', url: maps('Colonia Americana Guadalajara') },
       { label: 'Nos conseils pour Guadalajara', url: 'recomendaciones.html#sec-gdl' },
     ],
-    polls: [
-      {
-        id: 'gdl-todo', type: 'many',
-        q: 'Et quoi d\'autre ?',
-        hint: 'Cochez tout ce qui vous tente.',
-        options: [
-          { id: 'tlaq', label: 'Tlaquepaque', meta: 'Céramique, verre soufflé et musique sur la place' },
-          { id: 'murals', label: "Centre & fresques d'Orozco", meta: "La cathédrale et l'Hospicio Cabañas" },
-          { id: 'lucha', label: 'Lucha libre', meta: "Soirée de catch masqué à l'Arena Coliseo" },
-        ],
-      },
-    ],
+    polls: [],
   },
   {
     // Day trip during the Guadalajara stay: gets its own day in the calendar, no vote
@@ -222,18 +210,10 @@ const STOPS = [
     from: 15, to: 21,
     dates: 'Jeudi 15 avril - mercredi 21 avril',
     nights: '6 nuits',
-    label: 'Étape 04 · Quintana Roo',
-    title: 'Retour aux Caraïbes',
+    label: 'Étape 04 · De Mérida à la mer des Caraïbes',
+    title: 'Yucatán',
     icon: 'sun',
-    text: "Vol vers Mérida, puis une dernière semaine entre le Yucatán et la mer, avant de rentrer le mercredi 21 avril. Encore ouvert : toutes les idées sont les bienvenues.",
-    // Booked with Viva on Dec 27, 2026. Keep the booking code and passenger names off this page.
-    // Paid 23 187.78 MXN; euros at the rate of the Guadalajara hotel booking the same day (21.23 MXN for 1 €).
-    flight: {
-      booked: true,
-      from: 'Guadalajara', fromCode: 'GDL', dep: '14:18', to: 'Mérida', toCode: 'MID', arr: '16:37',
-      date: 'Jeudi 15 avril', airline: 'Viva', number: 'VB7180', price: '≈ 1 092 €', priceFor: 'pour le groupe',
-      note: '8 adultes et 2 enfants (23 188 pesos mexicains). Départ du terminal 1. Compris pour chacun, sauf le bébé : un petit sac, un bagage cabine de 15 kg et une valise de 25 kg.',
-    },
+    text: "Après Guadalajara, cap sur la péninsule du Yucatán jusqu'au retour, le mercredi 21 avril : villes coloniales, cités mayas, cénotes et plages des Caraïbes. On commence par Mérida.",
     // Mikel's own photos, 2018
     photos: [
       { src: 'images/caraibes/plage-palapas.jpg', label: 'Plage et palapas' },
@@ -243,6 +223,79 @@ const STOPS = [
       { src: 'images/caraibes/pelican.jpg', label: 'Un pélican au-dessus de l\'eau turquoise' },
       { src: 'images/caraibes/plage-palmiers.jpg', label: 'Plage sous les palmiers' },
     ],
+    hideIdeas: true, // pictures only: Mérida and the vote have their own blocks below
+    polls: [],
+  },
+  {
+    // First part of the Yucatán stop, not a stop of its own: hidden from the calendar and legend
+    id: 'merida',
+    noLegend: true,
+    dayTrip: true,
+    color: 'soft',
+    from: 15, to: 16,
+    dates: 'Jeudi 15 avril',
+    nights: 'Arrivée',
+    label: 'Étape 04 · Première halte',
+    title: 'Mérida',
+    icon: 'city',
+    text: "Départ de l'hôtel avant midi, vol direct et arrivée à Mérida en fin d'après-midi. De quoi profiter d'une première soirée dans la capitale du Yucatán : la Plaza Grande, la cathédrale et les maisons colorées du centre.",
+    // Booked with Viva on Dec 27, 2026. Keep the booking code, passenger names and price off this page.
+    flight: {
+      booked: true,
+      from: 'Guadalajara', fromCode: 'GDL', dep: '14:18', to: 'Mérida', toCode: 'MID', arr: '16:37',
+      date: 'Jeudi 15 avril', airline: 'Viva', number: 'VB7180', duration: '2 h 19',
+      fromPlace: 'Aéroport de Guadalajara, terminal 1', fromMap: maps('Guadalajara International Airport, Carretera Guadalajara-Chapala km 17.5'),
+      toPlace: 'Aéroport de Mérida', toMap: maps('Mérida International Airport, Yucatán'),
+      note: 'Heures locales. 8 adultes et 2 enfants. Compris pour chacun, sauf le bébé : un petit sac, un bagage cabine de 15 kg et une valise de 25 kg.',
+    },
+    // From Unsplash (free licence), resized
+    photos: [
+      { src: 'images/merida/fleurs-mur-jaune.jpg', label: 'Un vendeur de fleurs dans une rue de Mérida' },
+      { src: 'images/merida/danse-jarana.jpg', label: 'Danse traditionnelle sous les arcades de la Plaza Grande' },
+      { src: 'images/merida/palacio-canton.jpg', label: 'Le Palacio Cantón, sur le Paseo de Montejo' },
+      { src: 'images/merida/centre-plaza-grande.jpg', label: 'Une rue du centre, le long de la Plaza Grande' },
+      { src: 'images/merida/ermita-santa-isabel.jpg', label: "L'Ermita de Santa Isabel" },
+      { src: 'images/merida/place-ombragee.jpg', label: 'Une place ombragée du centre' },
+    ],
+    photoCredits: [
+      { label: 'Vendeur de fleurs : Jorge Zapata', url: 'https://unsplash.com/photos/6FgbPqag3h8' },
+      { label: 'Danse : Alan Morales', url: 'https://unsplash.com/photos/7G6Ld71m-Jo' },
+      { label: 'Palacio Cantón : Jess Torre', url: 'https://unsplash.com/photos/1ZtK4sTtZ0I' },
+      { label: 'Rue du centre : Osni Shelby', url: 'https://unsplash.com/photos/hgjUckGvhng' },
+      { label: 'Ermita de Santa Isabel : Tomas Martinez', url: 'https://unsplash.com/photos/gLFd5SNN6fg' },
+      { label: 'Place ombragée : Tomas Martinez', url: 'https://unsplash.com/photos/gmcDnsvyavY' },
+    ],
+    video: 'https://www.youtube.com/watch?v=4pWL8sbOGsc', // Culture Nomade TV, in French
+    videoLabel: 'Mérida et ses alentours en 6 minutes : musée maya, cénotes et plages, par la famille de Culture Nomade TV',
+    blogs: [
+      { label: 'Les Globe Blogueurs : que faire à Mérida', url: 'https://lesglobeblogueurs.com/merida-mexique/' },
+      { label: 'Bestjobers : 2 semaines de road trip au Yucatán', url: 'https://www.bestjobersblog.com/mexique-itineraire-15-jours-roadtrip-yucatan/' },
+      { label: 'Génération Voyage : 7 incontournables à Mérida', url: 'https://generationvoyage.fr/visiter-merida-faire-voir/' },
+    ],
+    instagram: [
+      { label: '#meridayucatan', url: insta('meridayucatan') },
+      { label: '#paseodemontejo', url: insta('paseodemontejo') },
+    ],
+    links: [
+      { label: 'Plaza Grande et la cathédrale', url: maps('Plaza Grande Mérida Yucatán') },
+      { label: 'Paseo de Montejo', url: maps('Paseo de Montejo Mérida Yucatán') },
+      { label: 'Palacio Cantón', url: maps('Palacio Cantón Mérida Yucatán') },
+    ],
+    polls: [],
+  },
+  {
+    // The only vote left, at the end of the page. Not a stop of its own: hidden from the legend
+    id: 'suite',
+    noLegend: true,
+    color: 'soft',
+    from: 16, to: 21,
+    dates: 'Vendredi 16 avril - mercredi 21 avril',
+    nights: '5 nuits',
+    label: 'Étape 04 · À vous de choisir',
+    title: 'Et après Mérida ?',
+    icon: 'palm',
+    text: "Rien n'est encore décidé pour les derniers jours. Regardez la carte, puis votez pour les étapes qui vous tentent.",
+    photos: [],
     routeMap: { src: 'images/caraibes/carte-yucatan.jpg', label: 'Idées d\'étapes dans le Yucatán, au départ de Cancún' },
     votesOnly: true, // no "Pour se faire une idée" column, just the vote
     video: null, // no video here; paste a YouTube link to show one
@@ -470,6 +523,7 @@ function hotelCards(poll) {
         '<p class="fam-mini">' + esc(h.area || '') + (h.rating ? ' · ' + esc(h.rating) + ' / 10' : '') + '</p>' +
         '<h4>' + esc(h.name) + '</h4>' +
         (h.price ? '<p class="fam-hotel__price">' + esc(h.price) + '</p>' : '') +
+        addressLink(h) +
         (h.note ? '<p class="fam-hotel__note">' + esc(h.note) + '</p>' : '') +
         (h.url ? '<a class="fam-hotel__link" href="' + esc(h.url) + '" target="_blank" rel="noopener">Voir sur Booking.com →</a>' : '') +
       '</div>' +
@@ -483,7 +537,7 @@ function hotelSection(s) {
   const slot = '<article class="fam-hotel fam-hotel--empty"><div class="fam-hotel__img ph" data-label="Photo"></div><div class="fam-hotel__body"><p class="fam-mini">Booking.com</p><h4>Logement à ajouter</h4><p class="fam-hotel__note">Nom, prix pour les 3 nuits et lien.</p></div></article>';
   const slots = slot.repeat(s.hotelSlots || (s.hotelPoll ? 0 : 3));
   // Hotel already chosen, rooms listed on another page: title, intro and buttons only
-  if (!s.hotelPoll && s.bookingOnTop) return '<section class="fam-hotels">' + head + '<p class="fam-where__note">' + esc(s.hotelIntro) + '</p>' + bookingRow(s) + '</section>';
+  if (!s.hotelPoll && s.bookingOnTop) return '<section class="fam-hotels">' + head + '<p class="fam-where__note">' + esc(s.hotelIntro) + '</p>' + addressLink(s.hotelAddress) + bookingRow(s) + '</section>';
   if (!s.hotelPoll) return '<section class="fam-hotels">' + head + '<div class="fam-hotels__grid">' + slots + '</div></section>';
   return '<section class="fam-hotels">' + head +
     '<p class="fam-where__note">' + esc(s.hotelIntro || 'Donnez un plus ou un moins à chaque logement. Le graphique additionne les votes de toute la famille et se met à jour en direct.') + '</p>' +
@@ -521,17 +575,22 @@ function bookingRow(s) {
   return '<div class="fam-bookrow' + (s.bookingOnTop ? ' fam-bookrow--top' : '') + '"><div class="fam-bookrow__btns">' + booking + rooms + '</div><p class="fam-book__note">' + esc(s.booking.note || '') + '</p></div>';
 }
 
-// Suggested flight, shown under the intro text
+// A pin + address that opens Google Maps
+const addressLink = a => a && a.address ? '<a class="fam-address" href="' + esc(a.mapUrl) + '" target="_blank" rel="noopener"><span>' + esc(a.address) + '</span><b>Ouvrir dans Google Maps →</b></a>' : '';
+
+// Flight, shown under the intro text (price, note and Google Flights link are optional)
 function flightCard(f) {
   if (!f) return '';
   const end = (time, city, code) => '<div class="fam-flight__end"><span class="fam-flight__time">' + esc(time) + '</span><span class="fam-flight__city">' + esc(city) + ' <i>' + esc(code) + '</i></span></div>';
+  const place = (what, name, url) => name ? '<div><p class="fam-mini">' + what + '</p>' + addressLink({ address: name, mapUrl: url }) + '</div>' : '';
   return '<section class="fam-flight">' +
     '<div class="fam-flight__main"><p class="fam-mini">' + (f.booked ? 'Vol réservé ✓' : 'Vol proposé') + ' · ' + esc(f.date) + '</p>' +
-      '<div class="fam-flight__route">' + end(f.dep, f.from, f.fromCode) + '<span class="fam-flight__line">Direct</span>' + end(f.arr, f.to, f.toCode) + '</div>' +
+      '<div class="fam-flight__route">' + end(f.dep, f.from, f.fromCode) + '<span class="fam-flight__line">Direct' + (f.duration ? ' · ' + esc(f.duration) : '') + '</span>' + end(f.arr, f.to, f.toCode) + '</div>' +
     '</div>' +
-    '<div class="fam-flight__side"><p class="fam-flight__price">' + esc(f.price) + ' <span>' + esc(f.priceFor || 'par adulte') + '</span></p><p class="fam-flight__no">' + esc(f.airline) + ' · ' + esc(f.number) + '</p>' +
+    '<div class="fam-flight__side">' + (f.price ? '<p class="fam-flight__price">' + esc(f.price) + ' <span>' + esc(f.priceFor || 'par adulte') + '</span></p>' : '') + '<p class="fam-flight__no">' + esc(f.airline) + ' · ' + esc(f.number) + '</p>' +
       (f.url ? '<a class="fam-hotel__link" href="' + esc(f.url) + '" target="_blank" rel="noopener">Voir sur Google Flights →</a>' : '') + '</div>' +
-    '<p class="fam-book__note">' + esc(f.note) + '</p>' +
+    (f.fromPlace ? '<div class="fam-flight__places">' + place('Départ', f.fromPlace, f.fromMap) + place('Arrivée', f.toPlace, f.toMap) + '</div>' : '') +
+    (f.note ? '<p class="fam-book__note">' + esc(f.note) + '</p>' : '') +
   '</section>';
 }
 
@@ -561,11 +620,12 @@ function stopHtml(s, i) {
     : '<div class="fam-poll fam-poll--none"><h4>Rien à voter ici</h4><p class="fam-poll__hint">Ici, tout est décidé. Il ne reste plus qu\'à danser.</p></div>';
 
   const linkCols = '<div class="fam-linkcols">' +
-    '<div><p class="fam-mini">Instagram</p><ul class="fam-links">' + s.instagram.map(li).join('') + '</ul></div>' +
-    '<div><p class="fam-mini">Liens</p><ul class="fam-links">' + s.links.map(li).join('') + '</ul></div>' +
+    '<div><p class="fam-mini">Instagram</p><ul class="fam-links">' + (s.instagram || []).map(li).join('') + '</ul></div>' +
+    '<div><p class="fam-mini">Liens</p><ul class="fam-links">' + (s.links || []).map(li).join('') + '</ul></div>' +
+    (s.blogs ? '<div class="fam-linkcols__wide"><p class="fam-mini">Blogs en français</p><ul class="fam-links">' + s.blogs.map(li).join('') + '</ul></div>' : '') +
   '</div>';
-  // Day trip: nothing to vote on, so the video sits next to the links
-  const dayCols = '<div class="fam-cols fam-cols--day"><div class="fam-feel"><h3 class="fam-h3">Pour se faire une idée</h3>' + video + clip + '</div>' +
+  // Nothing to vote on: the video (if any) sits next to the links
+  const dayCols = '<div class="fam-cols ' + (video || clip ? 'fam-cols--day"><div class="fam-feel"><h3 class="fam-h3">Pour se faire une idée</h3>' + video + clip + '</div>' : 'fam-cols--links">') +
     '<div class="fam-feel"><h3 class="fam-h3">À découvrir</h3>' + linkCols + '</div></div>';
 
   return '<article class="fam-stop fam-stop--' + s.color + '" id="stop-' + s.id + '">' +
@@ -582,11 +642,12 @@ function stopHtml(s, i) {
       '<p class="fam-stop__text">' + esc(s.text) + '</p>' +
       flightCard(s.flight) +
       (photos ? '<div class="fam-photos' + (s.photos.length === 3 ? ' fam-photos--three' : s.photos.length === 5 ? ' fam-photos--five' : s.photos.length === 6 ? ' fam-photos--six' : '') + '">' + photos + '</div>' : '') +
+      (s.photoCredits ? '<p class="fam-credits">Photos : ' + s.photoCredits.map(c => '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.label) + '</a>').join(' · ') + ' (Unsplash)</p>' : '') +
       // Illustrated map under the photos; a click opens it full size
       (s.routeMap ? '<figure class="fam-route"><a href="' + esc(s.routeMap.src) + '" target="_blank" rel="noopener"><img src="' + esc(s.routeMap.src) + '" alt="' + esc(s.routeMap.label) + '" width="1100" height="880" loading="lazy" /></a><figcaption class="fam-book__note">' + esc(s.routeMap.label) + '</figcaption></figure>' : '') +
       whereSection(s) +
       hotelSection(s) +
-      (s.hideIdeas ? '' : s.dayTrip ? dayCols : '<div class="fam-cols' + (s.votesOnly ? ' fam-cols--votes' : '') + '">' +
+      (s.hideIdeas ? '' : !s.polls.length ? dayCols : '<div class="fam-cols' + (s.votesOnly ? ' fam-cols--votes' : '') + '">' +
         (s.votesOnly ? '' : '<div class="fam-feel">' +
           '<h3 class="fam-h3">Pour se faire une idée</h3>' + video + clip +
           linkCols +
@@ -613,18 +674,19 @@ function whereSection(s) {
 
 function renderRibbon() {
   const wd = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']; // April 5, 2027 is a Monday
+  const main = STOPS.filter(s => !s.noLegend); // Mérida and the vote belong to the Yucatán stop
   let html = '';
   for (let d = 5; d <= 21; d++) {
     // A travel day belongs to the stop we arrive at
-    const s = STOPS.find(x => x.dayTrip && d === x.from) || STOPS.find(x => d >= x.from && d < x.to) || STOPS[STOPS.length - 1];
+    const s = main.find(x => x.dayTrip && d === x.from) || main.find(x => d >= x.from && d < x.to) || main.find(x => x.to === d);
     const cls = ['fam-day', 'fam-day--' + s.color];
     if (d === 10) cls.push('is-wedding');
-    if (STOPS.some(x => x.from === d) || d === 21) cls.push('is-travel');
+    if (main.some(x => x.from === d) || d === 21) cls.push('is-travel');
     html += '<a class="' + cls.join(' ') + '" href="#stop-' + s.id + '" title="' + wd[(d - 5) % 7] + ' ' + d + ' avril - ' + esc(s.title) + '">' +
       '<span class="fam-day__wd">' + wd[(d - 5) % 7][0] + '</span><span class="fam-day__n">' + d + '</span></a>';
   }
   document.getElementById('famRibbon').innerHTML = html;
-  document.getElementById('famLegend').innerHTML = STOPS.map(s =>
+  document.getElementById('famLegend').innerHTML = main.map(s =>
     '<a href="#stop-' + s.id + '" class="fam-leg fam-leg--' + s.color + '"><i></i>' + esc(s.title) + ' <span>' + s.from + (s.dayTrip ? '' : '-' + s.to) + '</span></a>').join('');
 }
 
@@ -692,6 +754,8 @@ function slide(box, dir) {
 
 renderRibbon();
 document.getElementById('famTimeline').innerHTML = STOPS.map(stopHtml).join('');
+// "Je suis" sits right above the only vote left, at the end of the page
+document.querySelector('.fam-votes .fam-h3').after(document.getElementById('famVoter'));
 renderVoter();
 
 document.addEventListener('click', e => {
@@ -725,9 +789,6 @@ document.addEventListener('touchend', e => {
   }
   swipeX = null;
 }, { passive: true });
-
-// On arrival: ask who is visiting (only when no name is remembered on this device)
-if (!voter) askVoter(null, true);
 
 // Everybody's votes: load now, then refresh every 8 seconds and when the tab comes back
 loadVotes();
